@@ -6,7 +6,7 @@ namespace MyCommon.Catalog;
 /// <summary>
 /// Texte des Katalogs in Deutsch und Englisch: Bereiche (<c>Area_</c>, <c>AreaText_</c>), Objekttypen (<c>Type_</c>),
 /// Ablaufdatum (<c>Expiry_</c>), Felder (<c>Field_</c>, <c>Field_{Typ}_{Feld}</c>), Hinweise (<c>FieldHint_</c>) und
-/// Auswahlwerte (<c>Option_{Liste}_{Wert}</c>).
+/// Auswahlwerte (<c>Option_{Liste}_{Wert}</c>), dazu die allgemeinen Texte der Feldtypen (<see cref="GeneralKeys"/>).
 /// </summary>
 /// <remarks>
 /// Quelle ist <c>catalog-texts.json</c>. Die Datei liegt eingebettet in der Bibliothek und zusätzlich als Inhaltsdatei
@@ -18,6 +18,17 @@ public static class CatalogTexts
     private const string ResourceName = "MyCommon.Catalog.catalog-texts.json";
 
     private static readonly Lazy<IReadOnlyDictionary<string, LocalizedText>> Texts = new(Load);
+
+    /// <summary>Fehlercodes von <see cref="FieldValues.Validate"/>; Text unter <c>FieldError_{Code}</c>.</summary>
+    public static IReadOnlyList<string> ErrorCodes { get; } =
+        ["required", "too-long", "number", "date", "iban", "bic", "email", "url", "phone", "last4", "invalid"];
+
+    /// <summary>
+    /// Allgemeine Texte der Feldtypen: Ja/Nein, Verweise (<c>ReferenceHelp</c> mit Platzhalter für die Typen),
+    /// empfohlene Felder und die Fehlertexte.
+    /// </summary>
+    public static IReadOnlyList<string> GeneralKeys { get; } =
+        ["Yes", "No", "ReferenceHelp", "ReferenceMissing", "CompletenessRecommended", .. ErrorCodes.Select(c => $"FieldError_{c}")];
 
     /// <summary>Alle Texte nach Schlüssel.</summary>
     public static IReadOnlyDictionary<string, LocalizedText> All => Texts.Value;

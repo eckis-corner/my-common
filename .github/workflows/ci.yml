@@ -34,7 +34,7 @@ jobs:
         with:
           global-json-file: global.json
       - name: Pakete bauen
-        run: dotnet pack src/MyCommon.Catalog -c Release -o artifacts -p:Version=${GITHUB_REF_NAME#v}
+        run: dotnet pack MyCommon.slnx -c Release -o artifacts -p:Version=${GITHUB_REF_NAME#v}
       - name: Nach GitHub Packages
         run: >
           dotnet nuget push "artifacts/*.nupkg"

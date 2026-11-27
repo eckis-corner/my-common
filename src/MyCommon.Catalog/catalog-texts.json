@@ -119,6 +119,10 @@
     "de": "Passwortmanager",
     "en": "Password manager"
   },
+  "CompletenessRecommended": {
+    "de": "Empfohlen.",
+    "en": "Recommended."
+  },
   "Expiry_card": {
     "de": "Gültig bis",
     "en": "Valid until"
@@ -150,6 +154,50 @@
   "Expiry_loan": {
     "de": "Zinsbindung bis",
     "en": "Fixed interest until"
+  },
+  "FieldError_bic": {
+    "de": "Keine gültige BIC (8 oder 11 Zeichen)",
+    "en": "Not a valid BIC (8 or 11 characters)"
+  },
+  "FieldError_date": {
+    "de": "Kein gültiges Datum",
+    "en": "Not a valid date"
+  },
+  "FieldError_email": {
+    "de": "Keine gültige E-Mail-Adresse",
+    "en": "Not a valid email address"
+  },
+  "FieldError_iban": {
+    "de": "Keine gültige IBAN (Prüfziffer stimmt nicht)",
+    "en": "Not a valid IBAN (check digits do not match)"
+  },
+  "FieldError_invalid": {
+    "de": "Ungültiger Wert",
+    "en": "Invalid value"
+  },
+  "FieldError_last4": {
+    "de": "Genau vier Ziffern",
+    "en": "Exactly four digits"
+  },
+  "FieldError_number": {
+    "de": "Keine gültige Zahl",
+    "en": "Not a valid number"
+  },
+  "FieldError_phone": {
+    "de": "Keine gültige Telefonnummer",
+    "en": "Not a valid phone number"
+  },
+  "FieldError_required": {
+    "de": "Pflichtfeld",
+    "en": "Required"
+  },
+  "FieldError_too-long": {
+    "de": "Zu lang",
+    "en": "Too long"
+  },
+  "FieldError_url": {
+    "de": "Keine gültige Adresse (https://…)",
+    "en": "Not a valid address (https://…)"
   },
   "FieldHint_deathNotificationPeriod": {
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
@@ -939,6 +987,10 @@
     "de": "Text",
     "en": "Text"
   },
+  "No": {
+    "de": "Nein",
+    "en": "No"
+  },
   "Option_accountKind_business": {
     "de": "Geschäftskonto",
     "en": "Business account"
@@ -1683,6 +1735,14 @@
     "de": "übernehmen",
     "en": "take over"
   },
+  "ReferenceHelp": {
+    "de": "Verweis auf: {0}",
+    "en": "Refers to: {0}"
+  },
+  "ReferenceMissing": {
+    "de": "(gelöschter Eintrag)",
+    "en": "(deleted entry)"
+  },
   "Type_asset": {
     "de": "Wertgegenstand / Vermögen",
     "en": "Valuable / asset"
@@ -1802,5 +1862,9 @@
   "Type_vehicle": {
     "de": "Fahrzeug",
     "en": "Vehicle"
+  },
+  "Yes": {
+    "de": "Ja",
+    "en": "Yes"
   }
 }

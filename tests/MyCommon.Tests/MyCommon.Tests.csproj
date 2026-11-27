@@ -8,9 +8,11 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="bunit" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\MyCommon.Catalog\MyCommon.Catalog.csproj" />
+    <ProjectReference Include="..\..\src\MyCommon.Ui\MyCommon.Ui.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

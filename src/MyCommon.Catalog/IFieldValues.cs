@@ -9,3 +9,10 @@ public interface IFieldValues
     /// <summary>Wert des Felds oder eine leere Zeichenkette.</summary>
     string Get(string key);
 }
+
+/// <summary>Feldwerte, die sich bearbeiten lassen (Formulare in MyCommon.Ui).</summary>
+public interface IEditableFieldValues : IFieldValues
+{
+    /// <summary>Setzt einen Wert in kanonischer Form; leere Werte entfernen das Feld.</summary>
+    void Set(string key, string? value);
+}

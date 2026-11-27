@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/MyCommon.Catalog/MyCommon.Catalog.csproj" />
+    <Project Path="src/MyCommon.Ui/MyCommon.Ui.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MyCommon.Tests/MyCommon.Tests.csproj" />

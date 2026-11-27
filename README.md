@@ -5,9 +5,11 @@ Gemeinsame Bausteine von [myLife](https://github.com/eckis-corner/myLife) und [m
 | Paket | Inhalt |
 | --- | --- |
 | **MyCommon.Catalog** | Bereiche, Objekttypen, Felder, Auswahllisten, Bedingungen, Zahlungen, Feldprüfungen (`FieldValues`) und die Texte dazu in Deutsch und Englisch (`CatalogTexts`, Quelle `catalog-texts.json`) |
-| **MyCommon.Ui** | folgt mit M0.2: Theme, Grundlayout, Formular und Datenblatt aus dem Schema |
+| **MyCommon.Ui** | Theme mit Akzentfarbe je App (`EckisTheme`, `AppAccent`), Schrift Titillium Web unter `_content/MyCommon.Ui/fonts`, Texte und Datenblatt-Zeilen des Katalogs (`CatalogText`), Formular der Katalogfelder (`CatalogFields`). Einrichten mit `services.AddMyCommonUi()`. |
 
 Ein myDocs-Objekt vom Typ `insurance` ist ein myLife-Objekt vom Typ `insurance`. Deshalb gilt für Typ-, Feld- und Auswahlschlüssel: **nur ergänzen, nie umbenennen.** Die Werte landen in den gespeicherten Daten beider Apps.
+
+Gemeinsame Angaben, die nur eine App kennt (myLife: Wunsch, Ablageort des Originals, Wiedervorlage …; myDocs: Lebenszyklus, Zuständigkeit …), gehören nicht hierher. Jede App ergänzt sie um `CatalogFields` herum. Ablageort-Felder gestaltet die App über die Vorlage `LocationField`, weil jede App ihre Ablageorte selbst führt.
 
 ## Einen Objekttyp oder ein Feld ergänzen
 
@@ -20,7 +22,7 @@ Ein myDocs-Objekt vom Typ `insurance` ist ein myLife-Objekt vom Typ `insurance`.
 
 ```bash
 dotnet test --solution MyCommon.slnx
-dotnet pack src/MyCommon.Catalog -c Release -o artifacts
+dotnet pack MyCommon.slnx -c Release -o artifacts
 ```
 
 Liegt `my-common` neben `myLife` bzw. `myDocs` (alle unter `eckis-corner/`), nutzen die Apps den Quellcode direkt per `ProjectReference`. Sonst holen sie das Paket aus GitHub Packages (`https://nuget.pkg.github.com/eckis-corner/index.json`). GitHub Packages verlangt für NuGet auch bei öffentlichen Paketen eine Anmeldung, ein Token mit `read:packages` genügt.

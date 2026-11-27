@@ -82,13 +82,18 @@ public sealed class CatalogTests
         }
 
         Require("Expiry_default");
+        foreach (var key in CatalogTexts.GeneralKeys)
+        {
+            Require(key);
+        }
+
         Assert.Empty(missing);
     }
 
     [Fact]
     public void ThereAreNoTextsWithoutACatalogEntry()
     {
-        var used = new HashSet<string>(StringComparer.Ordinal) { "Expiry_default" };
+        var used = new HashSet<string>(CatalogTexts.GeneralKeys, StringComparer.Ordinal) { "Expiry_default" };
         foreach (var area in ObjectCatalog.Areas)
         {
             used.Add($"Area_{area.Number}");
