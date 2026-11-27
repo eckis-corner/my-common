@@ -1,0 +1,1806 @@
+{
+  "AreaText_0": {
+    "de": "Persönliche Daten und Ausweisdokumente.",
+    "en": "Personal details and identity documents."
+  },
+  "AreaText_1": {
+    "de": "Konten, Depots und Schließfächer mit Vollmachten.",
+    "en": "Accounts, securities and safe deposit boxes with powers of attorney."
+  },
+  "AreaText_10": {
+    "de": "Steuerberatung, Notariat, Ärzte und alle, die benachrichtigt werden sollen.",
+    "en": "Tax advisor, notary, doctors and everyone who should be notified."
+  },
+  "AreaText_11": {
+    "de": "Bestattung, Organspende, Haustiere und persönliche Briefe.",
+    "en": "Funeral, organ donation, pets and personal letters."
+  },
+  "AreaText_12": {
+    "de": "Was die Hinterbliebenen wann tun sollten, mit den passenden Einträgen.",
+    "en": "What your survivors should do and when, with the matching entries."
+  },
+  "AreaText_13": {
+    "de": "Arbeitgeber, Altersvorsorge und Steuern.",
+    "en": "Employer, retirement provision and taxes."
+  },
+  "AreaText_14": {
+    "de": "Wo Originale, Schlüssel und Unterlagen liegen. Alle Einträge wählen ihren Ablageort aus dieser Liste.",
+    "en": "Where originals, keys and records are kept. Every entry picks its storage place from this list."
+  },
+  "AreaText_2": {
+    "de": "Karten ohne vollständige Nummer, ohne PIN und ohne Prüfziffer.",
+    "en": "Cards without the full number, PIN or security code."
+  },
+  "AreaText_3": {
+    "de": "Was du schuldest und was dir geschuldet wird.",
+    "en": "What you owe and what is owed to you."
+  },
+  "AreaText_4": {
+    "de": "Policen, Bezugsberechtigte und Meldefristen im Todesfall.",
+    "en": "Policies, beneficiaries and notification deadlines in case of death."
+  },
+  "AreaText_5": {
+    "de": "Strom, Internet, Mitgliedschaften, Miete und alles, was gekündigt oder übernommen werden muss.",
+    "en": "Utilities, internet, memberships, rent and everything that needs to be cancelled or taken over."
+  },
+  "AreaText_6": {
+    "de": "Urkunden, Testament und Vollmachten: wo liegt das Original?",
+    "en": "Certificates, will and powers of attorney: where is the original?"
+  },
+  "AreaText_7": {
+    "de": "Häuser, Wohnungen, Fahrzeuge und Wertgegenstände.",
+    "en": "Houses, apartments, vehicles and valuables."
+  },
+  "AreaText_8": {
+    "de": "Online-Konten, Domains, Krypto-Wallets und Geräte, ohne Passwörter.",
+    "en": "Online accounts, domains, crypto wallets and devices, without passwords."
+  },
+  "AreaText_9": {
+    "de": "Wie die Hinterbliebenen an deinen Passwortmanager kommen. Keine einzelnen Passwörter.",
+    "en": "How your survivors can access your password manager. No individual passwords."
+  },
+  "Area_0": {
+    "de": "Über mich",
+    "en": "About me"
+  },
+  "Area_1": {
+    "de": "Bankkonten & Depots",
+    "en": "Bank accounts & securities"
+  },
+  "Area_10": {
+    "de": "Wichtige Kontakte",
+    "en": "Important contacts"
+  },
+  "Area_11": {
+    "de": "Persönliche Wünsche",
+    "en": "Personal wishes"
+  },
+  "Area_12": {
+    "de": "Checkliste",
+    "en": "Checklist"
+  },
+  "Area_13": {
+    "de": "Einkommen, Rente & Steuern",
+    "en": "Income, pension & taxes"
+  },
+  "Area_14": {
+    "de": "Ablageorte",
+    "en": "Storage places"
+  },
+  "Area_2": {
+    "de": "Kreditkarten",
+    "en": "Payment cards"
+  },
+  "Area_3": {
+    "de": "Kredite & Darlehen",
+    "en": "Loans"
+  },
+  "Area_4": {
+    "de": "Versicherungen",
+    "en": "Insurance"
+  },
+  "Area_5": {
+    "de": "Verträge & Abos",
+    "en": "Contracts & subscriptions"
+  },
+  "Area_6": {
+    "de": "Urkunden & Dokumente",
+    "en": "Certificates & legal documents"
+  },
+  "Area_7": {
+    "de": "Immobilien, Fahrzeuge & Vermögen",
+    "en": "Property, vehicles & assets"
+  },
+  "Area_8": {
+    "de": "Digitaler Nachlass",
+    "en": "Digital legacy"
+  },
+  "Area_9": {
+    "de": "Passwortmanager",
+    "en": "Password manager"
+  },
+  "Expiry_card": {
+    "de": "Gültig bis",
+    "en": "Valid until"
+  },
+  "Expiry_contract": {
+    "de": "Mindestlaufzeit bis",
+    "en": "Minimum term until"
+  },
+  "Expiry_default": {
+    "de": "Ablaufdatum",
+    "en": "Expiry date"
+  },
+  "Expiry_domain": {
+    "de": "Registriert bis",
+    "en": "Registered until"
+  },
+  "Expiry_idDocument": {
+    "de": "Gültig bis",
+    "en": "Valid until"
+  },
+  "Expiry_insurance": {
+    "de": "Ablauf",
+    "en": "Expires"
+  },
+  "Expiry_legalDocument": {
+    "de": "Gültig bis",
+    "en": "Valid until"
+  },
+  "Expiry_loan": {
+    "de": "Zinsbindung bis",
+    "en": "Fixed interest until"
+  },
+  "FieldHint_deathNotificationPeriod": {
+    "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
+    "en": "Often 24 to 72 hours for life insurance."
+  },
+  "FieldHint_last4": {
+    "de": "Nie die vollständige Nummer, PIN oder Prüfziffer.",
+    "en": "Never the full number, PIN or security code."
+  },
+  "FieldHint_linkedWish": {
+    "de": "Zum Beispiel „Verträge & Abos“ mit „kündigen“: Die Aufgabe listet dann alle Verträge auf, die gekündigt werden sollen.",
+    "en": "For example “Contracts & subscriptions” with “cancel”: the task then lists all contracts that should be cancelled."
+  },
+  "FieldHint_locationAccess": {
+    "de": "Wie man hineinkommt, etwa wo der Schlüssel liegt. Keine Zahlenkombination oder PIN.",
+    "en": "How to get in, for example where the key is. No combination or PIN."
+  },
+  "FieldHint_locationDescription": {
+    "de": "So genau, dass jemand anderes es findet, etwa „Arbeitszimmer, Rollcontainer, oberste Schublade“.",
+    "en": "Precise enough for someone else to find it, for example “study, filing cabinet, top drawer”."
+  },
+  "FieldHint_masterPasswordLocation": {
+    "de": "Nur der Ort, nicht das Passwort.",
+    "en": "Only the location, not the password."
+  },
+  "FieldHint_recipients": {
+    "de": "Für wen der Brief ist. Wer ihn lesen darf, legst du unter „Vertrauenspersonen“ fest.",
+    "en": "Who the letter is for. You decide who may read it under “Trusted persons”."
+  },
+  "FieldHint_seedLocation": {
+    "de": "Nur den Ort, nie die Seed-Phrase selbst.",
+    "en": "Only the location, never the seed phrase itself."
+  },
+  "FieldHint_username": {
+    "de": "Kein Passwort eintragen.",
+    "en": "Do not enter a password."
+  },
+  "Field_account": {
+    "de": "Konto / E-Mail",
+    "en": "Account / email"
+  },
+  "Field_accountKind": {
+    "de": "Kontoart",
+    "en": "Account type"
+  },
+  "Field_acquisitionYear": {
+    "de": "Erwerbsjahr",
+    "en": "Year acquired"
+  },
+  "Field_additionalCards": {
+    "de": "Zusatzkarten",
+    "en": "Additional cards"
+  },
+  "Field_address": {
+    "de": "Anschrift",
+    "en": "Address"
+  },
+  "Field_annualFee": {
+    "de": "Jahresgebühr",
+    "en": "Annual fee"
+  },
+  "Field_approxValue": {
+    "de": "Ungefährer Wert",
+    "en": "Approximate value"
+  },
+  "Field_assetKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_authority": {
+    "de": "Ausstellende Behörde",
+    "en": "Issuing authority"
+  },
+  "Field_authorizedPersons": {
+    "de": "Zugangsberechtigte",
+    "en": "Authorised persons"
+  },
+  "Field_bank": {
+    "de": "Bank",
+    "en": "Bank"
+  },
+  "Field_bankAccount_holder": {
+    "de": "Kontoinhaber",
+    "en": "Account holder"
+  },
+  "Field_beneficiaries": {
+    "de": "Bezugsberechtigte",
+    "en": "Beneficiaries"
+  },
+  "Field_bic": {
+    "de": "BIC",
+    "en": "BIC"
+  },
+  "Field_birthDate": {
+    "de": "Geburtsdatum",
+    "en": "Date of birth"
+  },
+  "Field_birthName": {
+    "de": "Geburtsname",
+    "en": "Birth name"
+  },
+  "Field_birthPlace": {
+    "de": "Geburtsort",
+    "en": "Place of birth"
+  },
+  "Field_blockHotline": {
+    "de": "Sperr-Hotline",
+    "en": "Card blocking hotline"
+  },
+  "Field_borrower": {
+    "de": "Kreditnehmer",
+    "en": "Borrower"
+  },
+  "Field_boxNumber": {
+    "de": "Fachnummer",
+    "en": "Box number"
+  },
+  "Field_branch": {
+    "de": "Filiale",
+    "en": "Branch"
+  },
+  "Field_broker": {
+    "de": "Bank / Broker",
+    "en": "Bank / broker"
+  },
+  "Field_buildingInsurance": {
+    "de": "Versicherung",
+    "en": "Insurance"
+  },
+  "Field_burialKind": {
+    "de": "Art der Bestattung",
+    "en": "Type of burial"
+  },
+  "Field_cardKind": {
+    "de": "Kartentyp",
+    "en": "Card type"
+  },
+  "Field_cardLocation": {
+    "de": "Ablageort des Organspendeausweises",
+    "en": "Where the donor card is kept"
+  },
+  "Field_card_issuer": {
+    "de": "Herausgeber (Bank)",
+    "en": "Issuing bank"
+  },
+  "Field_cardholder": {
+    "de": "Karteninhaber",
+    "en": "Cardholder"
+  },
+  "Field_caretaker": {
+    "de": "Wer es übernehmen soll",
+    "en": "Who should take care of it"
+  },
+  "Field_ceremony": {
+    "de": "Trauerfeier",
+    "en": "Funeral service"
+  },
+  "Field_checklistPhase": {
+    "de": "Wann",
+    "en": "When"
+  },
+  "Field_coHolder": {
+    "de": "Mitinhaber",
+    "en": "Joint holder"
+  },
+  "Field_collateral": {
+    "de": "Sicherheit",
+    "en": "Collateral"
+  },
+  "Field_company": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "Field_contactRole": {
+    "de": "Rolle",
+    "en": "Role"
+  },
+  "Field_contents": {
+    "de": "Inhalt (Stichworte)",
+    "en": "Contents (keywords)"
+  },
+  "Field_contractKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_contractNumber": {
+    "de": "Vertragsnummer",
+    "en": "Contract number"
+  },
+  "Field_contract_holder": {
+    "de": "Vertragsinhaber",
+    "en": "Contract holder"
+  },
+  "Field_copiesWith": {
+    "de": "Kopien bei",
+    "en": "Copies held by"
+  },
+  "Field_cost": {
+    "de": "Kosten",
+    "en": "Cost"
+  },
+  "Field_counterparty": {
+    "de": "Gläubiger bzw. Schuldner",
+    "en": "Lender or borrower"
+  },
+  "Field_creditLifeInsurance": {
+    "de": "Restschuldversicherung",
+    "en": "Payment protection insurance"
+  },
+  "Field_creditLifeInsuranceRef": {
+    "de": "Restschuldversicherung (Verweis)",
+    "en": "Payment protection policy"
+  },
+  "Field_cryptoWallet_provider": {
+    "de": "Anbieter / Gerät",
+    "en": "Provider / device"
+  },
+  "Field_customerNumber": {
+    "de": "Kundennummer",
+    "en": "Customer number"
+  },
+  "Field_deathNotificationPeriod": {
+    "de": "Meldefrist im Todesfall",
+    "en": "Notification deadline in case of death"
+  },
+  "Field_debitAccount": {
+    "de": "Lastschriftkonto",
+    "en": "Direct debit account"
+  },
+  "Field_decidedBy": {
+    "de": "Entscheidung durch",
+    "en": "Decision by"
+  },
+  "Field_deposit": {
+    "de": "Kaution",
+    "en": "Deposit"
+  },
+  "Field_depositAccount": {
+    "de": "Kautionskonto",
+    "en": "Deposit account"
+  },
+  "Field_depotNumber": {
+    "de": "Depotnummer",
+    "en": "Account number"
+  },
+  "Field_description": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "Field_deviceKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_deviceName": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "Field_disabilityPension": {
+    "de": "BU-Rente",
+    "en": "Disability pension"
+  },
+  "Field_documentKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_domainName": {
+    "de": "Domain",
+    "en": "Domain"
+  },
+  "Field_domain_customerNumber": {
+    "de": "Kundennummer beim Registrar",
+    "en": "Customer number at registrar"
+  },
+  "Field_email": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "Field_emergencyContacts": {
+    "de": "Notfallkontakte beim Anbieter",
+    "en": "Emergency contacts with provider"
+  },
+  "Field_employer": {
+    "de": "Arbeitgeber",
+    "en": "Employer"
+  },
+  "Field_employmentKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_financing": {
+    "de": "Finanzierung",
+    "en": "Financing"
+  },
+  "Field_firstName": {
+    "de": "Vorname",
+    "en": "First name"
+  },
+  "Field_frequency": {
+    "de": "Rhythmus",
+    "en": "Frequency"
+  },
+  "Field_fullName": {
+    "de": "Name",
+    "en": "Full name"
+  },
+  "Field_funeralProvision": {
+    "de": "Bestattungsvorsorge",
+    "en": "Funeral plan"
+  },
+  "Field_garage": {
+    "de": "Werkstatt",
+    "en": "Garage"
+  },
+  "Field_healthInsuranceNumber": {
+    "de": "Krankenversichertennummer",
+    "en": "Health insurance number"
+  },
+  "Field_healthSystem": {
+    "de": "GKV / PKV",
+    "en": "Statutory / private"
+  },
+  "Field_holder": {
+    "de": "Inhaber",
+    "en": "Holder"
+  },
+  "Field_iban": {
+    "de": "IBAN",
+    "en": "IBAN"
+  },
+  "Field_idDocumentKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_idDocument_number": {
+    "de": "Ausweisnummer",
+    "en": "Document number"
+  },
+  "Field_includedInsurances": {
+    "de": "Enthaltene Versicherungen",
+    "en": "Included insurance"
+  },
+  "Field_installment": {
+    "de": "Rate",
+    "en": "Instalment"
+  },
+  "Field_instructions": {
+    "de": "Anleitung für die Hinterbliebenen",
+    "en": "Instructions for survivors"
+  },
+  "Field_insuranceKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_insuredNumber": {
+    "de": "Versichertennummer",
+    "en": "Member number"
+  },
+  "Field_insuredPerson": {
+    "de": "Versicherte Person",
+    "en": "Insured person"
+  },
+  "Field_insurer": {
+    "de": "Versicherer",
+    "en": "Insurer"
+  },
+  "Field_interestRate": {
+    "de": "Zinssatz",
+    "en": "Interest rate"
+  },
+  "Field_invitees": {
+    "de": "Wer eingeladen werden soll",
+    "en": "Who should be invited"
+  },
+  "Field_issueDate": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "Field_issuer": {
+    "de": "Herausgeber",
+    "en": "Issuer"
+  },
+  "Field_keeper": {
+    "de": "Halter",
+    "en": "Registered keeper"
+  },
+  "Field_keyLocation": {
+    "de": "Ablageort des Schlüssels",
+    "en": "Where the key is kept"
+  },
+  "Field_landRegistry": {
+    "de": "Grundbuch (Amtsgericht, Blatt)",
+    "en": "Land register (court, folio)"
+  },
+  "Field_landlord": {
+    "de": "Vermieter",
+    "en": "Landlord"
+  },
+  "Field_last4": {
+    "de": "Letzte 4 Ziffern",
+    "en": "Last 4 digits"
+  },
+  "Field_lastName": {
+    "de": "Name",
+    "en": "Surname"
+  },
+  "Field_legacyContactSet": {
+    "de": "Nachlasskontakt beim Anbieter eingerichtet",
+    "en": "Legacy contact set up with provider"
+  },
+  "Field_legalDocument_issuer": {
+    "de": "Ausstellende Stelle",
+    "en": "Issued by"
+  },
+  "Field_legalDocument_number": {
+    "de": "Nummer / Aktenzeichen",
+    "en": "Number / reference"
+  },
+  "Field_letterText": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "Field_licensePlate": {
+    "de": "Kennzeichen",
+    "en": "Licence plate"
+  },
+  "Field_linkedArea": {
+    "de": "Zugehörige Einträge aus dem Bereich",
+    "en": "Related entries from area"
+  },
+  "Field_linkedWish": {
+    "de": "Nur Einträge mit dem Wunsch",
+    "en": "Only entries with the wish"
+  },
+  "Field_loanDirection": {
+    "de": "Richtung",
+    "en": "Direction"
+  },
+  "Field_loanKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_locationAccess": {
+    "de": "Zugang",
+    "en": "Access"
+  },
+  "Field_locationContact": {
+    "de": "Ansprechpartner vor Ort",
+    "en": "Contact on site"
+  },
+  "Field_locationDescription": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "Field_mainDueDate": {
+    "de": "Hauptfälligkeit",
+    "en": "Main renewal date"
+  },
+  "Field_makeModel": {
+    "de": "Marke / Modell",
+    "en": "Make / model"
+  },
+  "Field_maritalStatus": {
+    "de": "Familienstand",
+    "en": "Marital status"
+  },
+  "Field_masterPasswordLocation": {
+    "de": "Ablageort Master-Passwort / Emergency Kit",
+    "en": "Where the master password / emergency kit is kept"
+  },
+  "Field_music": {
+    "de": "Musik",
+    "en": "Music"
+  },
+  "Field_name": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "Field_nationality": {
+    "de": "Staatsangehörigkeit",
+    "en": "Nationality"
+  },
+  "Field_noClaimsClass": {
+    "de": "SF-Klasse",
+    "en": "No-claims class"
+  },
+  "Field_noticePeriod": {
+    "de": "Kündigungsfrist",
+    "en": "Notice period"
+  },
+  "Field_notifyOnDeath": {
+    "de": "Im Todesfall benachrichtigen",
+    "en": "Notify in case of death"
+  },
+  "Field_number": {
+    "de": "Nummer",
+    "en": "Number"
+  },
+  "Field_obituary": {
+    "de": "Traueranzeige",
+    "en": "Obituary"
+  },
+  "Field_onlineAccountKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_onlineBanking": {
+    "de": "Online-Banking vorhanden",
+    "en": "Online banking set up"
+  },
+  "Field_organDecision": {
+    "de": "Entscheidung",
+    "en": "Decision"
+  },
+  "Field_originalAmount": {
+    "de": "Ursprungsbetrag",
+    "en": "Original amount"
+  },
+  "Field_outstandingAmount": {
+    "de": "Restschuld",
+    "en": "Outstanding balance"
+  },
+  "Field_outstandingDate": {
+    "de": "Restschuld zum Stichtag",
+    "en": "Balance as of"
+  },
+  "Field_owner": {
+    "de": "Eigentümer",
+    "en": "Owner"
+  },
+  "Field_owners": {
+    "de": "Eigentümer und Anteile",
+    "en": "Owners and shares"
+  },
+  "Field_particulars": {
+    "de": "Besonderheiten",
+    "en": "Special needs"
+  },
+  "Field_passwordManagerEntry": {
+    "de": "Eintrag im Passwortmanager",
+    "en": "Entry in password manager"
+  },
+  "Field_paymentAccount": {
+    "de": "Zahlungskonto",
+    "en": "Payment account"
+  },
+  "Field_pensionInsuranceNumber": {
+    "de": "Rentenversicherungsnummer",
+    "en": "Pension insurance number"
+  },
+  "Field_pensionKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_pension_provider": {
+    "de": "Träger",
+    "en": "Provider"
+  },
+  "Field_personnelNumber": {
+    "de": "Personalnummer",
+    "en": "Personnel number"
+  },
+  "Field_petName": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "Field_phone": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "Field_place": {
+    "de": "Ort",
+    "en": "Place"
+  },
+  "Field_pmEmergency": {
+    "de": "Notfallzugang",
+    "en": "Emergency access"
+  },
+  "Field_poaBeyondDeath": {
+    "de": "Vollmacht über den Tod hinaus",
+    "en": "Power of attorney beyond death"
+  },
+  "Field_policyNumber": {
+    "de": "Policennummer",
+    "en": "Policy number"
+  },
+  "Field_policyholder": {
+    "de": "Versicherungsnehmer",
+    "en": "Policyholder"
+  },
+  "Field_powerOfAttorney": {
+    "de": "Vollmacht für",
+    "en": "Power of attorney for"
+  },
+  "Field_premium": {
+    "de": "Beitrag",
+    "en": "Premium"
+  },
+  "Field_product": {
+    "de": "Produkt",
+    "en": "Product"
+  },
+  "Field_proof": {
+    "de": "Nachweis",
+    "en": "Proof"
+  },
+  "Field_property": {
+    "de": "Immobilie",
+    "en": "Property"
+  },
+  "Field_propertyKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_propertyManager": {
+    "de": "Hausverwaltung",
+    "en": "Property manager"
+  },
+  "Field_provider": {
+    "de": "Anbieter",
+    "en": "Provider"
+  },
+  "Field_providerWaitingPeriod": {
+    "de": "Wartezeit beim Anbieter",
+    "en": "Provider waiting period"
+  },
+  "Field_recipients": {
+    "de": "Empfänger",
+    "en": "Recipients"
+  },
+  "Field_recordsLocation": {
+    "de": "Ablageort der Unterlagen",
+    "en": "Where the records are kept"
+  },
+  "Field_referenceAccount": {
+    "de": "Referenzkonto",
+    "en": "Linked account"
+  },
+  "Field_register": {
+    "de": "Registriert",
+    "en": "Registered"
+  },
+  "Field_registered": {
+    "de": "Im Organspende-Register eingetragen",
+    "en": "Registered in the donor register"
+  },
+  "Field_registrar": {
+    "de": "Registrar",
+    "en": "Registrar"
+  },
+  "Field_registrationNumber": {
+    "de": "Registriernummer",
+    "en": "Registration number"
+  },
+  "Field_religion": {
+    "de": "Konfession",
+    "en": "Religion"
+  },
+  "Field_rentIncome": {
+    "de": "Miete",
+    "en": "Rent"
+  },
+  "Field_rented": {
+    "de": "Vermietet",
+    "en": "Rented out"
+  },
+  "Field_responsible": {
+    "de": "Zuständig",
+    "en": "Responsible"
+  },
+  "Field_salaryAccount": {
+    "de": "Gehalts- oder Rentenkonto",
+    "en": "Salary or pension account"
+  },
+  "Field_seedLocation": {
+    "de": "Aufbewahrungsort der Seed-Phrase",
+    "en": "Where the seed phrase is kept"
+  },
+  "Field_service": {
+    "de": "Dienst",
+    "en": "Service"
+  },
+  "Field_settlementAccount": {
+    "de": "Verrechnungskonto",
+    "en": "Settlement account"
+  },
+  "Field_spareKey": {
+    "de": "Ersatzschlüssel",
+    "en": "Spare key"
+  },
+  "Field_specialTerminationOnDeath": {
+    "de": "Sonderkündigungsrecht im Todesfall",
+    "en": "Special termination right on death"
+  },
+  "Field_species": {
+    "de": "Tierart",
+    "en": "Species"
+  },
+  "Field_startDate": {
+    "de": "Beginn",
+    "en": "Start date"
+  },
+  "Field_storageLocation": {
+    "de": "Aufbewahrungsort",
+    "en": "Storage location"
+  },
+  "Field_sumInsured": {
+    "de": "Versicherungssumme",
+    "en": "Sum insured"
+  },
+  "Field_survivorBenefit": {
+    "de": "Hinterbliebenenleistung",
+    "en": "Survivor benefit"
+  },
+  "Field_taskText": {
+    "de": "Was zu tun ist",
+    "en": "What to do"
+  },
+  "Field_taxAdvisor": {
+    "de": "Steuerberater",
+    "en": "Tax advisor"
+  },
+  "Field_taxId": {
+    "de": "Steuer-ID",
+    "en": "Tax ID"
+  },
+  "Field_taxNumber": {
+    "de": "Steuernummer",
+    "en": "Tax number"
+  },
+  "Field_taxOffice": {
+    "de": "Finanzamt",
+    "en": "Tax office"
+  },
+  "Field_tenant": {
+    "de": "Mieter",
+    "en": "Tenant"
+  },
+  "Field_termUntil": {
+    "de": "Laufzeit bis",
+    "en": "Term until"
+  },
+  "Field_titleLocation": {
+    "de": "Ablageort Zulassungsbescheinigung Teil II",
+    "en": "Where the registration document is kept"
+  },
+  "Field_twoFactorDevice": {
+    "de": "Gerät für die Zwei-Faktor-Anmeldung",
+    "en": "Two-factor device"
+  },
+  "Field_unlockEntry": {
+    "de": "Entsperrung über Passwortmanager-Eintrag",
+    "en": "Unlock via password manager entry"
+  },
+  "Field_username": {
+    "de": "Benutzername / Konto-ID",
+    "en": "Username / account ID"
+  },
+  "Field_valueDate": {
+    "de": "Wert zum Stichtag",
+    "en": "Value as of"
+  },
+  "Field_vehicle": {
+    "de": "Fahrzeug",
+    "en": "Vehicle"
+  },
+  "Field_vehicleInsurance": {
+    "de": "Versicherung",
+    "en": "Insurance"
+  },
+  "Field_vehicleKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_vet": {
+    "de": "Tierarzt",
+    "en": "Vet"
+  },
+  "Field_vin": {
+    "de": "Fahrzeug-Identifizierungsnummer",
+    "en": "Vehicle identification number"
+  },
+  "Field_walletKind": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "Field_wishText": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "Option_accountKind_business": {
+    "de": "Geschäftskonto",
+    "en": "Business account"
+  },
+  "Option_accountKind_checking": {
+    "de": "Girokonto",
+    "en": "Current account"
+  },
+  "Option_accountKind_fixedDeposit": {
+    "de": "Festgeld",
+    "en": "Fixed-term deposit"
+  },
+  "Option_accountKind_joint": {
+    "de": "Gemeinschaftskonto",
+    "en": "Joint account"
+  },
+  "Option_accountKind_overnight": {
+    "de": "Tagesgeld",
+    "en": "Instant access savings"
+  },
+  "Option_accountKind_savingsBook": {
+    "de": "Sparbuch",
+    "en": "Savings book"
+  },
+  "Option_assetKind_art": {
+    "de": "Kunst",
+    "en": "Art"
+  },
+  "Option_assetKind_businessShare": {
+    "de": "Unternehmensbeteiligung",
+    "en": "Business share"
+  },
+  "Option_assetKind_cash": {
+    "de": "Bargeld",
+    "en": "Cash"
+  },
+  "Option_assetKind_collection": {
+    "de": "Sammlung",
+    "en": "Collection"
+  },
+  "Option_assetKind_jewelry": {
+    "de": "Schmuck",
+    "en": "Jewellery"
+  },
+  "Option_assetKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_assetKind_preciousMetal": {
+    "de": "Edelmetall",
+    "en": "Precious metals"
+  },
+  "Option_burialKind_anonymous": {
+    "de": "Anonyme Bestattung",
+    "en": "Anonymous burial"
+  },
+  "Option_burialKind_cremation": {
+    "de": "Feuerbestattung",
+    "en": "Cremation"
+  },
+  "Option_burialKind_earth": {
+    "de": "Erdbestattung",
+    "en": "Burial"
+  },
+  "Option_burialKind_sea": {
+    "de": "Seebestattung",
+    "en": "Burial at sea"
+  },
+  "Option_burialKind_tree": {
+    "de": "Baumbestattung",
+    "en": "Woodland burial"
+  },
+  "Option_cardKind_amex": {
+    "de": "American Express",
+    "en": "American Express"
+  },
+  "Option_cardKind_girocard": {
+    "de": "Girocard",
+    "en": "Girocard"
+  },
+  "Option_cardKind_mastercard": {
+    "de": "Mastercard",
+    "en": "Mastercard"
+  },
+  "Option_cardKind_other": {
+    "de": "Sonstige",
+    "en": "Other"
+  },
+  "Option_cardKind_prepaid": {
+    "de": "Prepaid",
+    "en": "Prepaid"
+  },
+  "Option_cardKind_visa": {
+    "de": "Visa",
+    "en": "Visa"
+  },
+  "Option_checklistArea_aboutMe": {
+    "de": "Über mich",
+    "en": "About me"
+  },
+  "Option_checklistArea_banking": {
+    "de": "Bankkonten & Depots",
+    "en": "Bank accounts & securities"
+  },
+  "Option_checklistArea_cards": {
+    "de": "Kreditkarten",
+    "en": "Payment cards"
+  },
+  "Option_checklistArea_contacts": {
+    "de": "Wichtige Kontakte",
+    "en": "Important contacts"
+  },
+  "Option_checklistArea_contracts": {
+    "de": "Verträge & Abos",
+    "en": "Contracts & subscriptions"
+  },
+  "Option_checklistArea_digital": {
+    "de": "Digitaler Nachlass",
+    "en": "Digital legacy"
+  },
+  "Option_checklistArea_documents": {
+    "de": "Urkunden & Dokumente",
+    "en": "Certificates & legal documents"
+  },
+  "Option_checklistArea_income": {
+    "de": "Einkommen, Rente & Steuern",
+    "en": "Income, pension & taxes"
+  },
+  "Option_checklistArea_insurance": {
+    "de": "Versicherungen",
+    "en": "Insurance"
+  },
+  "Option_checklistArea_loans": {
+    "de": "Kredite & Darlehen",
+    "en": "Loans"
+  },
+  "Option_checklistArea_passwordManager": {
+    "de": "Passwortmanager",
+    "en": "Password manager"
+  },
+  "Option_checklistArea_property": {
+    "de": "Immobilien, Fahrzeuge & Vermögen",
+    "en": "Property, vehicles & assets"
+  },
+  "Option_checklistArea_wishes": {
+    "de": "Persönliche Wünsche",
+    "en": "Personal wishes"
+  },
+  "Option_checklistPhase_first24h": {
+    "de": "Erste 24 Stunden",
+    "en": "First 24 hours"
+  },
+  "Option_checklistPhase_firstMonth": {
+    "de": "Erster Monat",
+    "en": "First month"
+  },
+  "Option_checklistPhase_firstWeek": {
+    "de": "Erste Woche",
+    "en": "First week"
+  },
+  "Option_checklistPhase_later": {
+    "de": "Später",
+    "en": "Later"
+  },
+  "Option_contactRole_bankAdvisor": {
+    "de": "Bankberater",
+    "en": "Bank advisor"
+  },
+  "Option_contactRole_employer": {
+    "de": "Arbeitgeber",
+    "en": "Employer"
+  },
+  "Option_contactRole_friend": {
+    "de": "Freund / Bekannter",
+    "en": "Friend / acquaintance"
+  },
+  "Option_contactRole_gp": {
+    "de": "Hausarzt",
+    "en": "GP"
+  },
+  "Option_contactRole_insuranceBroker": {
+    "de": "Versicherungsmakler",
+    "en": "Insurance broker"
+  },
+  "Option_contactRole_landlord": {
+    "de": "Vermieter",
+    "en": "Landlord"
+  },
+  "Option_contactRole_lawyer": {
+    "de": "Anwalt",
+    "en": "Lawyer"
+  },
+  "Option_contactRole_notary": {
+    "de": "Notar",
+    "en": "Notary"
+  },
+  "Option_contactRole_other": {
+    "de": "Sonstige",
+    "en": "Other"
+  },
+  "Option_contactRole_pastor": {
+    "de": "Seelsorger",
+    "en": "Pastor"
+  },
+  "Option_contactRole_propertyManager": {
+    "de": "Hausverwaltung",
+    "en": "Property manager"
+  },
+  "Option_contactRole_specialist": {
+    "de": "Facharzt",
+    "en": "Specialist"
+  },
+  "Option_contactRole_taxAdvisor": {
+    "de": "Steuerberater",
+    "en": "Tax advisor"
+  },
+  "Option_contactRole_undertaker": {
+    "de": "Bestatter",
+    "en": "Undertaker"
+  },
+  "Option_contractKind_districtHeating": {
+    "de": "Fernwärme",
+    "en": "District heating"
+  },
+  "Option_contractKind_electricity": {
+    "de": "Strom",
+    "en": "Electricity"
+  },
+  "Option_contractKind_gas": {
+    "de": "Gas",
+    "en": "Gas"
+  },
+  "Option_contractKind_gym": {
+    "de": "Fitnessstudio",
+    "en": "Gym"
+  },
+  "Option_contractKind_internet": {
+    "de": "Internet",
+    "en": "Internet"
+  },
+  "Option_contractKind_landline": {
+    "de": "Festnetz",
+    "en": "Landline"
+  },
+  "Option_contractKind_leasing": {
+    "de": "Leasing",
+    "en": "Leasing"
+  },
+  "Option_contractKind_membership": {
+    "de": "Mitgliedschaft / Verein",
+    "en": "Membership / club"
+  },
+  "Option_contractKind_mobile": {
+    "de": "Mobilfunk",
+    "en": "Mobile phone"
+  },
+  "Option_contractKind_newspaper": {
+    "de": "Zeitung / Zeitschrift",
+    "en": "Newspaper / magazine"
+  },
+  "Option_contractKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_contractKind_rent": {
+    "de": "Miete",
+    "en": "Rent"
+  },
+  "Option_contractKind_software": {
+    "de": "Software / Cloud-Abo",
+    "en": "Software / cloud subscription"
+  },
+  "Option_contractKind_streaming": {
+    "de": "Streaming",
+    "en": "Streaming"
+  },
+  "Option_contractKind_water": {
+    "de": "Wasser",
+    "en": "Water"
+  },
+  "Option_deviceKind_laptop": {
+    "de": "Laptop",
+    "en": "Laptop"
+  },
+  "Option_deviceKind_nas": {
+    "de": "NAS",
+    "en": "NAS"
+  },
+  "Option_deviceKind_pc": {
+    "de": "PC",
+    "en": "PC"
+  },
+  "Option_deviceKind_smartHome": {
+    "de": "Smart Home",
+    "en": "Smart home"
+  },
+  "Option_deviceKind_smartphone": {
+    "de": "Smartphone",
+    "en": "Smartphone"
+  },
+  "Option_deviceKind_tablet": {
+    "de": "Tablet",
+    "en": "Tablet"
+  },
+  "Option_documentKind_birth": {
+    "de": "Geburtsurkunde",
+    "en": "Birth certificate"
+  },
+  "Option_documentKind_careDirective": {
+    "de": "Betreuungsverfügung",
+    "en": "Care directive"
+  },
+  "Option_documentKind_certificate": {
+    "de": "Zeugnis",
+    "en": "Certificate"
+  },
+  "Option_documentKind_divorce": {
+    "de": "Scheidungsurteil",
+    "en": "Divorce decree"
+  },
+  "Option_documentKind_generalProxy": {
+    "de": "Generalvollmacht",
+    "en": "General power of attorney"
+  },
+  "Option_documentKind_healthcareProxy": {
+    "de": "Vorsorgevollmacht",
+    "en": "Lasting power of attorney"
+  },
+  "Option_documentKind_inheritanceContract": {
+    "de": "Erbvertrag",
+    "en": "Inheritance contract"
+  },
+  "Option_documentKind_landRegister": {
+    "de": "Grundbuchauszug",
+    "en": "Land register extract"
+  },
+  "Option_documentKind_livingWill": {
+    "de": "Patientenverfügung",
+    "en": "Living will"
+  },
+  "Option_documentKind_marriage": {
+    "de": "Heiratsurkunde",
+    "en": "Marriage certificate"
+  },
+  "Option_documentKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_documentKind_pensionNotice": {
+    "de": "Rentenbescheid",
+    "en": "Pension notice"
+  },
+  "Option_documentKind_taxNotice": {
+    "de": "Steuerbescheid",
+    "en": "Tax assessment"
+  },
+  "Option_documentKind_vehicleTitle": {
+    "de": "Zulassungsbescheinigung Teil II",
+    "en": "Vehicle registration document"
+  },
+  "Option_documentKind_will": {
+    "de": "Testament",
+    "en": "Will"
+  },
+  "Option_employmentKind_civilServant": {
+    "de": "Beamtet",
+    "en": "Civil servant"
+  },
+  "Option_employmentKind_employed": {
+    "de": "Angestellt",
+    "en": "Employed"
+  },
+  "Option_employmentKind_retired": {
+    "de": "Rente / Pension",
+    "en": "Retired"
+  },
+  "Option_employmentKind_selfEmployed": {
+    "de": "Selbstständig",
+    "en": "Self-employed"
+  },
+  "Option_frequency_halfYearly": {
+    "de": "halbjährlich",
+    "en": "half-yearly"
+  },
+  "Option_frequency_monthly": {
+    "de": "monatlich",
+    "en": "monthly"
+  },
+  "Option_frequency_once": {
+    "de": "einmalig",
+    "en": "one-off"
+  },
+  "Option_frequency_quarterly": {
+    "de": "vierteljährlich",
+    "en": "quarterly"
+  },
+  "Option_frequency_yearly": {
+    "de": "jährlich",
+    "en": "yearly"
+  },
+  "Option_healthSystem_private": {
+    "de": "privat (PKV)",
+    "en": "private"
+  },
+  "Option_healthSystem_statutory": {
+    "de": "gesetzlich (GKV)",
+    "en": "statutory"
+  },
+  "Option_idDocumentKind_driversLicense": {
+    "de": "Führerschein",
+    "en": "Driving licence"
+  },
+  "Option_idDocumentKind_idCard": {
+    "de": "Personalausweis",
+    "en": "Identity card"
+  },
+  "Option_idDocumentKind_passport": {
+    "de": "Reisepass",
+    "en": "Passport"
+  },
+  "Option_idDocumentKind_residencePermit": {
+    "de": "Aufenthaltstitel",
+    "en": "Residence permit"
+  },
+  "Option_insuranceKind_accident": {
+    "de": "Unfallversicherung",
+    "en": "Accident insurance"
+  },
+  "Option_insuranceKind_building": {
+    "de": "Wohngebäude",
+    "en": "Buildings"
+  },
+  "Option_insuranceKind_car": {
+    "de": "KFZ",
+    "en": "Motor"
+  },
+  "Option_insuranceKind_care": {
+    "de": "Pflege",
+    "en": "Long-term care"
+  },
+  "Option_insuranceKind_dental": {
+    "de": "Zahnzusatz",
+    "en": "Dental"
+  },
+  "Option_insuranceKind_disability": {
+    "de": "Berufsunfähigkeitsversicherung",
+    "en": "Disability insurance"
+  },
+  "Option_insuranceKind_funeral": {
+    "de": "Sterbegeld",
+    "en": "Funeral cover"
+  },
+  "Option_insuranceKind_health": {
+    "de": "Kranken",
+    "en": "Health"
+  },
+  "Option_insuranceKind_household": {
+    "de": "Hausrat",
+    "en": "Home contents"
+  },
+  "Option_insuranceKind_legal": {
+    "de": "Rechtsschutz",
+    "en": "Legal expenses"
+  },
+  "Option_insuranceKind_liability": {
+    "de": "Privathaftpflicht",
+    "en": "Personal liability"
+  },
+  "Option_insuranceKind_life": {
+    "de": "Lebensversicherung",
+    "en": "Life insurance"
+  },
+  "Option_insuranceKind_other": {
+    "de": "Sonstige",
+    "en": "Other"
+  },
+  "Option_insuranceKind_pension": {
+    "de": "Rentenversicherung",
+    "en": "Pension insurance"
+  },
+  "Option_insuranceKind_petLiability": {
+    "de": "Tierhalterhaftpflicht",
+    "en": "Pet liability"
+  },
+  "Option_insuranceKind_termLife": {
+    "de": "Risikolebensversicherung",
+    "en": "Term life insurance"
+  },
+  "Option_insuranceKind_travel": {
+    "de": "Reise",
+    "en": "Travel"
+  },
+  "Option_loanDirection_iOwe": {
+    "de": "Ich schulde",
+    "en": "I owe"
+  },
+  "Option_loanDirection_owedToMe": {
+    "de": "Mir wird geschuldet",
+    "en": "Owed to me"
+  },
+  "Option_loanKind_car": {
+    "de": "Autokredit",
+    "en": "Car loan"
+  },
+  "Option_loanKind_installment": {
+    "de": "Ratenkredit",
+    "en": "Personal loan"
+  },
+  "Option_loanKind_leasing": {
+    "de": "Leasing",
+    "en": "Leasing"
+  },
+  "Option_loanKind_mortgage": {
+    "de": "Immobiliendarlehen",
+    "en": "Mortgage"
+  },
+  "Option_loanKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_loanKind_overdraft": {
+    "de": "Dispo",
+    "en": "Overdraft"
+  },
+  "Option_loanKind_private": {
+    "de": "Privatdarlehen",
+    "en": "Private loan"
+  },
+  "Option_maritalStatus_divorced": {
+    "de": "geschieden",
+    "en": "divorced"
+  },
+  "Option_maritalStatus_married": {
+    "de": "verheiratet",
+    "en": "married"
+  },
+  "Option_maritalStatus_partnership": {
+    "de": "eingetragene Partnerschaft",
+    "en": "civil partnership"
+  },
+  "Option_maritalStatus_single": {
+    "de": "ledig",
+    "en": "single"
+  },
+  "Option_maritalStatus_widowed": {
+    "de": "verwitwet",
+    "en": "widowed"
+  },
+  "Option_onlineAccountKind_cloud": {
+    "de": "Cloud-Speicher",
+    "en": "Cloud storage"
+  },
+  "Option_onlineAccountKind_email": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "Option_onlineAccountKind_gaming": {
+    "de": "Gaming",
+    "en": "Gaming"
+  },
+  "Option_onlineAccountKind_messenger": {
+    "de": "Messenger",
+    "en": "Messenger"
+  },
+  "Option_onlineAccountKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_onlineAccountKind_payment": {
+    "de": "Bezahldienst",
+    "en": "Payment service"
+  },
+  "Option_onlineAccountKind_shop": {
+    "de": "Online-Shop",
+    "en": "Online shop"
+  },
+  "Option_onlineAccountKind_social": {
+    "de": "Social Media",
+    "en": "Social media"
+  },
+  "Option_organDecision_delegated": {
+    "de": "Entscheidung durch eine Person",
+    "en": "Decided by a person"
+  },
+  "Option_organDecision_no": {
+    "de": "Nein",
+    "en": "No"
+  },
+  "Option_organDecision_partial": {
+    "de": "Teilweise",
+    "en": "Partly"
+  },
+  "Option_organDecision_yes": {
+    "de": "Ja",
+    "en": "Yes"
+  },
+  "Option_pensionKind_civilService": {
+    "de": "Beamtenversorgung",
+    "en": "Civil service pension"
+  },
+  "Option_pensionKind_company": {
+    "de": "Betriebsrente",
+    "en": "Company pension"
+  },
+  "Option_pensionKind_professional": {
+    "de": "Berufsständisches Versorgungswerk",
+    "en": "Professional pension scheme"
+  },
+  "Option_pensionKind_riester": {
+    "de": "Riester",
+    "en": "Riester"
+  },
+  "Option_pensionKind_ruerup": {
+    "de": "Rürup",
+    "en": "Rürup"
+  },
+  "Option_pensionKind_statutory": {
+    "de": "Gesetzliche Rente",
+    "en": "State pension"
+  },
+  "Option_pmEmergency_emergencyContact": {
+    "de": "Notfallkontakt-Funktion des Anbieters",
+    "en": "Provider's emergency contact feature"
+  },
+  "Option_pmEmergency_emergencyKit": {
+    "de": "Emergency Kit",
+    "en": "Emergency kit"
+  },
+  "Option_pmEmergency_familyAccount": {
+    "de": "Familienkonto",
+    "en": "Family account"
+  },
+  "Option_pmEmergency_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_propertyKind_apartment": {
+    "de": "Wohnung",
+    "en": "Apartment"
+  },
+  "Option_propertyKind_garage": {
+    "de": "Garage",
+    "en": "Garage"
+  },
+  "Option_propertyKind_house": {
+    "de": "Haus",
+    "en": "House"
+  },
+  "Option_propertyKind_land": {
+    "de": "Grundstück",
+    "en": "Land"
+  },
+  "Option_register_none": {
+    "de": "nein",
+    "en": "no"
+  },
+  "Option_register_provisionRegister": {
+    "de": "Zentrales Vorsorgeregister",
+    "en": "Central power of attorney register"
+  },
+  "Option_register_testamentRegister": {
+    "de": "Zentrales Testamentsregister",
+    "en": "Central will register"
+  },
+  "Option_vehicleKind_boat": {
+    "de": "Boot",
+    "en": "Boat"
+  },
+  "Option_vehicleKind_camper": {
+    "de": "Wohnmobil",
+    "en": "Camper"
+  },
+  "Option_vehicleKind_car": {
+    "de": "PKW",
+    "en": "Car"
+  },
+  "Option_vehicleKind_motorcycle": {
+    "de": "Motorrad",
+    "en": "Motorcycle"
+  },
+  "Option_vehicleKind_trailer": {
+    "de": "Anhänger",
+    "en": "Trailer"
+  },
+  "Option_walletKind_exchange": {
+    "de": "Börsenkonto",
+    "en": "Exchange account"
+  },
+  "Option_walletKind_hardware": {
+    "de": "Hardware-Wallet",
+    "en": "Hardware wallet"
+  },
+  "Option_walletKind_software": {
+    "de": "Software-Wallet",
+    "en": "Software wallet"
+  },
+  "Option_wish_backup": {
+    "de": "Daten sichern",
+    "en": "back up data"
+  },
+  "Option_wish_cancel": {
+    "de": "kündigen",
+    "en": "cancel"
+  },
+  "Option_wish_claim": {
+    "de": "Leistung beantragen",
+    "en": "claim benefits"
+  },
+  "Option_wish_close": {
+    "de": "auflösen",
+    "en": "close"
+  },
+  "Option_wish_delete": {
+    "de": "löschen",
+    "en": "delete"
+  },
+  "Option_wish_handOver": {
+    "de": "übergeben an …",
+    "en": "hand over to …"
+  },
+  "Option_wish_keep": {
+    "de": "behalten",
+    "en": "keep"
+  },
+  "Option_wish_keepRunning": {
+    "de": "weiterlaufen lassen",
+    "en": "keep running"
+  },
+  "Option_wish_memorialize": {
+    "de": "in den Gedenkzustand versetzen",
+    "en": "memorialise"
+  },
+  "Option_wish_reset": {
+    "de": "zurücksetzen",
+    "en": "reset"
+  },
+  "Option_wish_sell": {
+    "de": "verkaufen",
+    "en": "sell"
+  },
+  "Option_wish_takeOver": {
+    "de": "übernehmen",
+    "en": "take over"
+  },
+  "Type_asset": {
+    "de": "Wertgegenstand / Vermögen",
+    "en": "Valuable / asset"
+  },
+  "Type_bankAccount": {
+    "de": "Bankkonto",
+    "en": "Bank account"
+  },
+  "Type_card": {
+    "de": "Karte",
+    "en": "Card"
+  },
+  "Type_contact": {
+    "de": "Kontakt",
+    "en": "Contact"
+  },
+  "Type_contract": {
+    "de": "Vertrag / Abo",
+    "en": "Contract / subscription"
+  },
+  "Type_cryptoWallet": {
+    "de": "Krypto-Wallet",
+    "en": "Crypto wallet"
+  },
+  "Type_depot": {
+    "de": "Depot",
+    "en": "Securities account"
+  },
+  "Type_device": {
+    "de": "Gerät",
+    "en": "Device"
+  },
+  "Type_domain": {
+    "de": "Domain",
+    "en": "Domain"
+  },
+  "Type_employment": {
+    "de": "Arbeitgeber / Einkommen",
+    "en": "Employer / income"
+  },
+  "Type_funeral": {
+    "de": "Bestattung",
+    "en": "Funeral"
+  },
+  "Type_idDocument": {
+    "de": "Ausweisdokument",
+    "en": "Identity document"
+  },
+  "Type_insurance": {
+    "de": "Versicherung",
+    "en": "Insurance policy"
+  },
+  "Type_legalDocument": {
+    "de": "Urkunde / Dokument",
+    "en": "Certificate / document"
+  },
+  "Type_letter": {
+    "de": "Brief",
+    "en": "Letter"
+  },
+  "Type_loan": {
+    "de": "Kredit / Darlehen",
+    "en": "Loan"
+  },
+  "Type_location": {
+    "de": "Ablageort",
+    "en": "Storage place"
+  },
+  "Type_onlineAccount": {
+    "de": "Online-Konto",
+    "en": "Online account"
+  },
+  "Type_organDonation": {
+    "de": "Organspende",
+    "en": "Organ donation"
+  },
+  "Type_otherWish": {
+    "de": "Sonstiger Wunsch",
+    "en": "Other wish"
+  },
+  "Type_passwordManager": {
+    "de": "Passwortmanager",
+    "en": "Password manager"
+  },
+  "Type_pension": {
+    "de": "Altersvorsorge",
+    "en": "Retirement provision"
+  },
+  "Type_personal": {
+    "de": "Persönliche Daten",
+    "en": "Personal details"
+  },
+  "Type_pet": {
+    "de": "Haustier",
+    "en": "Pet"
+  },
+  "Type_profile": {
+    "de": "Eigenes Datenblatt",
+    "en": "My details"
+  },
+  "Type_property": {
+    "de": "Immobilie",
+    "en": "Property"
+  },
+  "Type_safeDeposit": {
+    "de": "Schließfach",
+    "en": "Safe deposit box"
+  },
+  "Type_task": {
+    "de": "Aufgabe",
+    "en": "Task"
+  },
+  "Type_taxes": {
+    "de": "Steuern",
+    "en": "Taxes"
+  },
+  "Type_vehicle": {
+    "de": "Fahrzeug",
+    "en": "Vehicle"
+  }
+}

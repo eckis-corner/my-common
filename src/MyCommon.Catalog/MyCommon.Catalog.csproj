@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>MyCommon.Catalog</RootNamespace>
+    <PackageId>MyCommon.Catalog</PackageId>
+    <Description>Gemeinsamer Objektkatalog von myLife und myDocs: Bereiche, Objekttypen, Felder, Auswahllisten, Feldprüfungen und Texte (de, en).</Description>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Nicht jede öffentliche Methode hat eine XML-Dokumentation. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Eingebettet für CatalogTexts, zusätzlich als Datei im Paket für die Ressourcen-Werkzeuge der Apps. -->
+    <EmbeddedResource Include="catalog-texts.json" LogicalName="MyCommon.Catalog.catalog-texts.json" />
+    <!-- Ordner content/: liegt im Paket, wird aber in Projekten mit PackageReference nicht eingebunden. -->
+    <None Include="catalog-texts.json" Pack="true" PackagePath="content/catalog-texts.json" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MyCommon.Tests" />
+  </ItemGroup>
+</Project>
