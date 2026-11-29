@@ -126,6 +126,7 @@ public static class ObjectCatalog
         ["invoice"] = ["invoiceDate", "amount"],
         ["healthProvider"] = ["patient", "doctor"],
         ["medicalBill"] = ["invoiceDate", "amount"],
+        ["taxYear"] = ["year", "filingDeadline"],
     };
 
     /// <summary>Bei diesen Typen gehört das Ablaufdatum zur Vollständigkeit (Ausweise, Karten).</summary>
@@ -449,6 +450,14 @@ public static class ObjectCatalog
             Of("paidOn", FieldType.Date), Ref("paymentAccount", "bankAccount", "card"),
             Ref("submittedTo", "insurance"), Of("submittedOn", FieldType.Date), Of("reimbursedAmount", FieldType.Money), Of("reimbursedOn", FieldType.Date),
             Of("taxRelevant", FieldType.YesNo), Of("taxYear", FieldType.Number) with { VisibleWhen = When("taxRelevant", "true") },
+        ]),
+
+        // Bereich 13 – ein Eintrag je Steuererklärung; die steuerlich relevanten Dokumente des Jahres zeigt myDocs von selbst
+        new("taxYear", 13,
+        [
+            Of("year", FieldType.Number) with { Required = true }, Ref("taxRecord", "taxes"), Ref("taxAdvisor", "contact"),
+            Of("filingDeadline", FieldType.Date) with { HasHint = true }, Of("filedOn", FieldType.Date), Of("assessmentDate", FieldType.Date),
+            Of("objectionDeadline", FieldType.Date) with { HasHint = true }, Of("taxResult", FieldType.Money) with { HasHint = true },
         ]),
     ];
 }

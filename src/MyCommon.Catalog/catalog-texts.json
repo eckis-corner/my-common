@@ -223,6 +223,10 @@
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
     "en": "Often 24 to 72 hours for life insurance."
   },
+  "FieldHint_filingDeadline": {
+    "de": "Ohne Steuerberater meist der 31. Juli des Folgejahres, mit Steuerberater später.",
+    "en": "Usually 31 July of the following year without a tax advisor, later with one."
+  },
   "FieldHint_laborCost": {
     "de": "Arbeits-, Fahrt- und Maschinenkosten ohne Material; nur sie zählen für die Steuerermäßigung nach § 35a EStG.",
     "en": "Labour, travel and machine costs without materials; only these count for the German tax reduction under § 35a EStG."
@@ -247,6 +251,10 @@
     "de": "Nur der Ort, nicht das Passwort.",
     "en": "Only the location, not the password."
   },
+  "FieldHint_objectionDeadline": {
+    "de": "Ein Monat nach Bekanntgabe des Bescheids.",
+    "en": "One month after the assessment was issued."
+  },
   "FieldHint_recipients": {
     "de": "Für wen der Brief ist. Wer ihn lesen darf, legst du unter „Vertrauenspersonen“ fest.",
     "en": "Who the letter is for. You decide who may read it under “Trusted persons”."
@@ -258,6 +266,10 @@
   "FieldHint_statutoryWarrantyUntil": {
     "de": "Die gesetzliche Gewährleistung des Händlers, in der Regel 2 Jahre ab Kauf. Die Garantie des Herstellers steht unter „Garantie bis“.",
     "en": "The retailer's statutory warranty, usually 2 years from purchase. The manufacturer's warranty goes under “Warranty until”."
+  },
+  "FieldHint_taxResult": {
+    "de": "Erstattung positiv, Nachzahlung negativ.",
+    "en": "Refund positive, additional payment negative."
   },
   "FieldHint_username": {
     "de": "Kein Passwort eintragen.",
@@ -294,6 +306,10 @@
   "Field_approxValue": {
     "de": "Ungefährer Wert",
     "en": "Approximate value"
+  },
+  "Field_assessmentDate": {
+    "de": "Bescheid vom",
+    "en": "Assessment dated"
   },
   "Field_assetKind": {
     "de": "Art",
@@ -522,6 +538,14 @@
   "Field_employmentKind": {
     "de": "Art",
     "en": "Type"
+  },
+  "Field_filedOn": {
+    "de": "Abgegeben am",
+    "en": "Filed on"
+  },
+  "Field_filingDeadline": {
+    "de": "Abgabefrist",
+    "en": "Filing deadline"
   },
   "Field_financing": {
     "de": "Finanzierung",
@@ -758,6 +782,10 @@
   "Field_obituary": {
     "de": "Traueranzeige",
     "en": "Obituary"
+  },
+  "Field_objectionDeadline": {
+    "de": "Einspruchsfrist bis",
+    "en": "Objection deadline"
   },
   "Field_onlineAccountKind": {
     "de": "Art",
@@ -1039,9 +1067,17 @@
     "de": "Finanzamt",
     "en": "Tax office"
   },
+  "Field_taxRecord": {
+    "de": "Steuern (Finanzamt, Steuernummer)",
+    "en": "Taxes (tax office, tax number)"
+  },
   "Field_taxRelevant": {
     "de": "Steuerlich relevant",
     "en": "Relevant for taxes"
+  },
+  "Field_taxResult": {
+    "de": "Erstattung / Nachzahlung",
+    "en": "Refund / additional payment"
   },
   "Field_taxYear": {
     "de": "Steuerjahr",
@@ -1106,6 +1142,10 @@
   "Field_wishText": {
     "de": "Text",
     "en": "Text"
+  },
+  "Field_year": {
+    "de": "Jahr",
+    "en": "Year"
   },
   "No": {
     "de": "Nein",
@@ -2086,6 +2126,10 @@
   "Type_task": {
     "de": "Aufgabe",
     "en": "Task"
+  },
+  "Type_taxYear": {
+    "de": "Steuerjahr",
+    "en": "Tax year"
   },
   "Type_taxes": {
     "de": "Steuern",

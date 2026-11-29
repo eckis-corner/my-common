@@ -9,7 +9,7 @@
     <Authors>eckis-corner contributors</Authors>
     <Product>my-common</Product>
     <Copyright>eckis-corner contributors, AGPL-3.0-or-later</Copyright>
-    <Version>0.2.0</Version>
+    <Version>0.4.0</Version>
     <IsPackable>false</IsPackable>
     <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/eckis-corner/my-common</PackageProjectUrl>

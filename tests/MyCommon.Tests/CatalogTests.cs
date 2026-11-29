@@ -28,7 +28,8 @@ public sealed class CatalogTests
     public void EveryTypeBelongsToAKnownArea()
     {
         Assert.All(ObjectCatalog.Types, t => Assert.NotNull(ObjectCatalog.FindArea(t.Area)));
-        Assert.All(ObjectCatalog.MyDocsTypes, t => Assert.Contains(ObjectCatalog.MyDocsAreas, a => a.Number == t.Area));
+        // Zusatztypen stehen in den eigenen Bereichen oder neben verwandten gemeinsamen Typen (Steuerjahr bei Steuern).
+        Assert.All(ObjectCatalog.MyDocsTypes, t => Assert.Contains(AllAreas, a => a.Number == t.Area));
     }
 
     [Fact]
@@ -71,6 +72,16 @@ public sealed class CatalogTests
         var purchase = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "purchase");
         Assert.True(purchase.Field("purchaseDate")!.Recommended);
         Assert.False(purchase.Field("serialNumber")!.Recommended);
+    }
+
+    [Fact]
+    public void TaxYearSitsBesideTaxesAndNeedsTheYear()
+    {
+        var taxYear = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "taxYear");
+        Assert.Equal(ObjectCatalog.Find("taxes")!.Area, taxYear.Area);
+        Assert.False(taxYear.MyLifeRelevant);
+        Assert.True(taxYear.Field("year")!.Required);
+        Assert.Equal(["taxes"], taxYear.Field("taxRecord")!.ReferenceTypes);
     }
 
     [Fact]
