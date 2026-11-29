@@ -41,7 +41,7 @@ public static partial class FieldValues
             FieldType.Last4 => Last4Pattern().IsMatch(value) ? null : "last4",
             FieldType.YesNo => value is "true" or "false" ? null : "invalid",
             FieldType.Reference => Guid.TryParse(value, out _) ? null : "invalid",
-            FieldType.Choice => field.OptionSet is not null && ObjectCatalog.OptionSets.TryGetValue(field.OptionSet, out var options) && options.Contains(value) ? null : "invalid",
+            FieldType.Choice => ObjectCatalog.Options(field.OptionSet) is { } options && options.Contains(value) ? null : "invalid",
             _ => null,
         };
     }

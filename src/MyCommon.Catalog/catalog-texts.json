@@ -27,6 +27,14 @@
     "de": "Wo Originale, Schlüssel und Unterlagen liegen. Alle Einträge wählen ihren Ablageort aus dieser Liste.",
     "en": "Where originals, keys and records are kept. Every entry picks its storage place from this list."
   },
+  "AreaText_15": {
+    "de": "Haushaltsgeräte, Möbel und andere Anschaffungen mit Garantie, dazu Rechnungen und Belege, etwa von Handwerkern.",
+    "en": "Household appliances, furniture and other purchases with their warranty, plus invoices and receipts, for example from tradespeople."
+  },
+  "AreaText_16": {
+    "de": "Ärzte und Behandlungen mit Befunden, dazu Arztrechnungen mit Einreichung und Erstattung.",
+    "en": "Doctors and treatments with their reports, plus medical bills with submission and reimbursement."
+  },
   "AreaText_2": {
     "de": "Karten ohne vollständige Nummer, ohne PIN und ohne Prüfziffer.",
     "en": "Cards without the full number, PIN or security code."
@@ -86,6 +94,14 @@
   "Area_14": {
     "de": "Ablageorte",
     "en": "Storage places"
+  },
+  "Area_15": {
+    "de": "Anschaffungen & Rechnungen",
+    "en": "Purchases & invoices"
+  },
+  "Area_16": {
+    "de": "Gesundheit",
+    "en": "Health"
   },
   "Area_2": {
     "de": "Kreditkarten",
@@ -155,6 +171,10 @@
     "de": "Zinsbindung bis",
     "en": "Fixed interest until"
   },
+  "Expiry_purchase": {
+    "de": "Garantie bis",
+    "en": "Warranty until"
+  },
   "FieldError_bic": {
     "de": "Keine gültige BIC (8 oder 11 Zeichen)",
     "en": "Not a valid BIC (8 or 11 characters)"
@@ -203,6 +223,10 @@
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
     "en": "Often 24 to 72 hours for life insurance."
   },
+  "FieldHint_laborCost": {
+    "de": "Arbeits-, Fahrt- und Maschinenkosten ohne Material; nur sie zählen für die Steuerermäßigung nach § 35a EStG.",
+    "en": "Labour, travel and machine costs without materials; only these count for the German tax reduction under § 35a EStG."
+  },
   "FieldHint_last4": {
     "de": "Nie die vollständige Nummer, PIN oder Prüfziffer.",
     "en": "Never the full number, PIN or security code."
@@ -231,6 +255,10 @@
     "de": "Nur den Ort, nie die Seed-Phrase selbst.",
     "en": "Only the location, never the seed phrase itself."
   },
+  "FieldHint_statutoryWarrantyUntil": {
+    "de": "Die gesetzliche Gewährleistung des Händlers, in der Regel 2 Jahre ab Kauf. Die Garantie des Herstellers steht unter „Garantie bis“.",
+    "en": "The retailer's statutory warranty, usually 2 years from purchase. The manufacturer's warranty goes under “Warranty until”."
+  },
   "FieldHint_username": {
     "de": "Kein Passwort eintragen.",
     "en": "Do not enter a password."
@@ -254,6 +282,10 @@
   "Field_address": {
     "de": "Anschrift",
     "en": "Address"
+  },
+  "Field_amount": {
+    "de": "Betrag",
+    "en": "Amount"
   },
   "Field_annualFee": {
     "de": "Jahresgebühr",
@@ -459,6 +491,10 @@
     "de": "BU-Rente",
     "en": "Disability pension"
   },
+  "Field_doctor": {
+    "de": "Arzt / Praxis",
+    "en": "Doctor / practice"
+  },
   "Field_documentKind": {
     "de": "Art",
     "en": "Type"
@@ -510,6 +546,10 @@
   "Field_garage": {
     "de": "Werkstatt",
     "en": "Garage"
+  },
+  "Field_healthInsurance": {
+    "de": "Krankenversicherung",
+    "en": "Health insurance"
   },
   "Field_healthInsuranceNumber": {
     "de": "Krankenversichertennummer",
@@ -571,6 +611,18 @@
     "de": "Wer eingeladen werden soll",
     "en": "Who should be invited"
   },
+  "Field_invoiceDate": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "Field_invoiceKind": {
+    "de": "Art",
+    "en": "Kind"
+  },
+  "Field_invoice_issuer": {
+    "de": "Aussteller",
+    "en": "Issued by"
+  },
   "Field_issueDate": {
     "de": "Datum",
     "en": "Date"
@@ -586,6 +638,10 @@
   "Field_keyLocation": {
     "de": "Ablageort des Schlüssels",
     "en": "Where the key is kept"
+  },
+  "Field_laborCost": {
+    "de": "Davon Arbeitskosten",
+    "en": "Of which labour costs"
   },
   "Field_landRegistry": {
     "de": "Grundbuch (Amtsgericht, Blatt)",
@@ -667,6 +723,10 @@
     "de": "Ablageort Master-Passwort / Emergency Kit",
     "en": "Where the master password / emergency kit is kept"
   },
+  "Field_medicalSpecialty": {
+    "de": "Fachrichtung",
+    "en": "Specialty"
+  },
   "Field_music": {
     "de": "Musik",
     "en": "Music"
@@ -731,6 +791,10 @@
     "de": "Eigentümer und Anteile",
     "en": "Owners and shares"
   },
+  "Field_paidOn": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
   "Field_particulars": {
     "de": "Besonderheiten",
     "en": "Special needs"
@@ -738,6 +802,10 @@
   "Field_passwordManagerEntry": {
     "de": "Eintrag im Passwortmanager",
     "en": "Entry in password manager"
+  },
+  "Field_patient": {
+    "de": "Person",
+    "en": "Person"
   },
   "Field_paymentAccount": {
     "de": "Zahlungskonto",
@@ -823,6 +891,18 @@
     "de": "Wartezeit beim Anbieter",
     "en": "Provider waiting period"
   },
+  "Field_purchaseDate": {
+    "de": "Kaufdatum",
+    "en": "Purchase date"
+  },
+  "Field_purchaseKind": {
+    "de": "Art",
+    "en": "Kind"
+  },
+  "Field_purchasePrice": {
+    "de": "Kaufpreis",
+    "en": "Purchase price"
+  },
   "Field_recipients": {
     "de": "Empfänger",
     "en": "Recipients"
@@ -851,6 +931,14 @@
     "de": "Registriernummer",
     "en": "Registration number"
   },
+  "Field_reimbursedAmount": {
+    "de": "Erstattet (Betrag)",
+    "en": "Reimbursed (amount)"
+  },
+  "Field_reimbursedOn": {
+    "de": "Erstattet am",
+    "en": "Reimbursed on"
+  },
   "Field_religion": {
     "de": "Konfession",
     "en": "Religion"
@@ -867,6 +955,10 @@
     "de": "Zuständig",
     "en": "Responsible"
   },
+  "Field_retailer": {
+    "de": "Händler",
+    "en": "Retailer"
+  },
   "Field_salaryAccount": {
     "de": "Gehalts- oder Rentenkonto",
     "en": "Salary or pension account"
@@ -874,6 +966,10 @@
   "Field_seedLocation": {
     "de": "Aufbewahrungsort der Seed-Phrase",
     "en": "Where the seed phrase is kept"
+  },
+  "Field_serialNumber": {
+    "de": "Seriennummer",
+    "en": "Serial number"
   },
   "Field_service": {
     "de": "Dienst",
@@ -899,9 +995,21 @@
     "de": "Beginn",
     "en": "Start date"
   },
+  "Field_statutoryWarrantyUntil": {
+    "de": "Gewährleistung bis",
+    "en": "Statutory warranty until"
+  },
   "Field_storageLocation": {
     "de": "Aufbewahrungsort",
     "en": "Storage location"
+  },
+  "Field_submittedOn": {
+    "de": "Eingereicht am",
+    "en": "Submitted on"
+  },
+  "Field_submittedTo": {
+    "de": "Eingereicht bei",
+    "en": "Submitted to"
   },
   "Field_sumInsured": {
     "de": "Versicherungssumme",
@@ -931,6 +1039,14 @@
     "de": "Finanzamt",
     "en": "Tax office"
   },
+  "Field_taxRelevant": {
+    "de": "Steuerlich relevant",
+    "en": "Relevant for taxes"
+  },
+  "Field_taxYear": {
+    "de": "Steuerjahr",
+    "en": "Tax year"
+  },
   "Field_tenant": {
     "de": "Mieter",
     "en": "Tenant"
@@ -942,6 +1058,10 @@
   "Field_titleLocation": {
     "de": "Ablageort Zulassungsbescheinigung Teil II",
     "en": "Where the registration document is kept"
+  },
+  "Field_treatment": {
+    "de": "Anlass / Behandlung",
+    "en": "Reason / treatment"
   },
   "Field_twoFactorDevice": {
     "de": "Gerät für die Zwei-Faktor-Anmeldung",
@@ -1483,6 +1603,26 @@
     "de": "Reise",
     "en": "Travel"
   },
+  "Option_invoiceKind_craftsman": {
+    "de": "Handwerker",
+    "en": "Tradesperson"
+  },
+  "Option_invoiceKind_householdService": {
+    "de": "Haushaltsnahe Dienstleistung",
+    "en": "Household service"
+  },
+  "Option_invoiceKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_invoiceKind_purchase": {
+    "de": "Kauf",
+    "en": "Purchase"
+  },
+  "Option_invoiceKind_service": {
+    "de": "Sonstige Dienstleistung",
+    "en": "Other service"
+  },
   "Option_loanDirection_iOwe": {
     "de": "Ich schulde",
     "en": "I owe"
@@ -1538,6 +1678,58 @@
   "Option_maritalStatus_widowed": {
     "de": "verwitwet",
     "en": "widowed"
+  },
+  "Option_medicalSpecialty_dentist": {
+    "de": "Zahnarzt",
+    "en": "Dentist"
+  },
+  "Option_medicalSpecialty_dermatology": {
+    "de": "Hautarzt",
+    "en": "Dermatologist"
+  },
+  "Option_medicalSpecialty_ent": {
+    "de": "HNO",
+    "en": "Ear, nose and throat"
+  },
+  "Option_medicalSpecialty_gp": {
+    "de": "Hausarzt",
+    "en": "General practitioner"
+  },
+  "Option_medicalSpecialty_gynecology": {
+    "de": "Frauenarzt",
+    "en": "Gynaecologist"
+  },
+  "Option_medicalSpecialty_hospital": {
+    "de": "Krankenhaus",
+    "en": "Hospital"
+  },
+  "Option_medicalSpecialty_internal": {
+    "de": "Innere Medizin",
+    "en": "Internal medicine"
+  },
+  "Option_medicalSpecialty_ophthalmology": {
+    "de": "Augenarzt",
+    "en": "Ophthalmologist"
+  },
+  "Option_medicalSpecialty_orthopedics": {
+    "de": "Orthopädie",
+    "en": "Orthopaedics"
+  },
+  "Option_medicalSpecialty_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_medicalSpecialty_pediatrics": {
+    "de": "Kinderarzt",
+    "en": "Paediatrician"
+  },
+  "Option_medicalSpecialty_physiotherapy": {
+    "de": "Physiotherapie",
+    "en": "Physiotherapy"
+  },
+  "Option_medicalSpecialty_psychotherapy": {
+    "de": "Psychotherapie",
+    "en": "Psychotherapy"
   },
   "Option_onlineAccountKind_cloud": {
     "de": "Cloud-Speicher",
@@ -1642,6 +1834,30 @@
   "Option_propertyKind_land": {
     "de": "Grundstück",
     "en": "Land"
+  },
+  "Option_purchaseKind_appliance": {
+    "de": "Haushaltsgerät",
+    "en": "Household appliance"
+  },
+  "Option_purchaseKind_bicycle": {
+    "de": "Fahrrad",
+    "en": "Bicycle"
+  },
+  "Option_purchaseKind_electronics": {
+    "de": "Elektronik",
+    "en": "Electronics"
+  },
+  "Option_purchaseKind_furniture": {
+    "de": "Möbel",
+    "en": "Furniture"
+  },
+  "Option_purchaseKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_purchaseKind_tools": {
+    "de": "Werkzeug & Garten",
+    "en": "Tools & garden"
   },
   "Option_register_none": {
     "de": "nein",
@@ -1787,6 +2003,10 @@
     "de": "Bestattung",
     "en": "Funeral"
   },
+  "Type_healthProvider": {
+    "de": "Arzt / Behandlung",
+    "en": "Doctor / treatment"
+  },
   "Type_idDocument": {
     "de": "Ausweisdokument",
     "en": "Identity document"
@@ -1794,6 +2014,10 @@
   "Type_insurance": {
     "de": "Versicherung",
     "en": "Insurance policy"
+  },
+  "Type_invoice": {
+    "de": "Rechnung / Beleg",
+    "en": "Invoice / receipt"
   },
   "Type_legalDocument": {
     "de": "Urkunde / Dokument",
@@ -1810,6 +2034,10 @@
   "Type_location": {
     "de": "Ablageort",
     "en": "Storage place"
+  },
+  "Type_medicalBill": {
+    "de": "Arztrechnung",
+    "en": "Medical bill"
   },
   "Type_onlineAccount": {
     "de": "Online-Konto",
@@ -1846,6 +2074,10 @@
   "Type_property": {
     "de": "Immobilie",
     "en": "Property"
+  },
+  "Type_purchase": {
+    "de": "Anschaffung",
+    "en": "Purchase"
   },
   "Type_safeDeposit": {
     "de": "Schließfach",

@@ -72,6 +72,25 @@ public static class ObjectCatalog
     };
 
     /// <summary>
+    /// Auswahllisten der Zusatztypen nur für myDocs (myDocs: Entscheidung 7), getrennt von <see cref="OptionSets"/>, weil
+    /// myLife für jede Liste dort Texte in seinen Ressourcen verlangt.
+    /// </summary>
+    public static IReadOnlyDictionary<string, IReadOnlyList<string>> MyDocsOptionSets { get; } = new Dictionary<string, IReadOnlyList<string>>
+    {
+        ["purchaseKind"] = ["appliance", "furniture", "electronics", "tools", "bicycle", "other"],
+        ["invoiceKind"] = ["craftsman", "householdService", "service", "purchase", "other"],
+        ["medicalSpecialty"] =
+        [
+            "gp", "dentist", "ophthalmology", "orthopedics", "gynecology", "dermatology", "ent", "pediatrics", "internal",
+            "psychotherapy", "physiotherapy", "hospital", "other",
+        ],
+    };
+
+    /// <summary>Werte einer Auswahlliste, gemeinsam oder nur für myDocs; null, wenn es sie nicht gibt.</summary>
+    public static IReadOnlyList<string>? Options(string? set) =>
+        set is null ? null : OptionSets.TryGetValue(set, out var shared) ? shared : MyDocsOptionSets.GetValueOrDefault(set);
+
+    /// <summary>
     /// Empfohlene Felder je Objekttyp (M3.3): was die Hinterbliebenen besonders brauchen. Mit den Pflichtfeldern und dem
     /// Wunsch ergeben sie die Vollständigkeit eines Eintrags.
     /// </summary>
@@ -103,6 +122,10 @@ public static class ObjectCatalog
         ["employment"] = ["employer", "personnelNumber"],
         ["pension"] = ["contractNumber"],
         ["taxes"] = ["taxNumber"],
+        ["purchase"] = ["retailer", "purchaseDate"],
+        ["invoice"] = ["invoiceDate", "amount"],
+        ["healthProvider"] = ["patient", "doctor"],
+        ["medicalBill"] = ["invoiceDate", "amount"],
     };
 
     /// <summary>Bei diesen Typen gehört das Ablaufdatum zur Vollständigkeit (Ausweise, Karten).</summary>
@@ -135,6 +158,19 @@ public static class ObjectCatalog
     ];
 
     public static IReadOnlyList<ObjectTypeDefinition> Types { get; } = [.. BuildTypes().Select(Recommend)];
+
+    /// <summary>
+    /// Bereiche der Zusatztypen nur für myDocs (myDocs: Entscheidungen 7, 76), getrennt von <see cref="Areas"/>, damit
+    /// myLife sie nie sieht: Dort ist jeder Bereich auch ein Schlüssel der Verschlüsselung.
+    /// </summary>
+    public static IReadOnlyList<AreaDefinition> MyDocsAreas { get; } =
+    [
+        new(15, "purchases") { MyLifeRelevant = false },
+        new(16, "health") { MyLifeRelevant = false },
+    ];
+
+    /// <summary>Zusatztypen nur für myDocs (myDocs: Entscheidung 7); sie werden nie nach myLife übertragen.</summary>
+    public static IReadOnlyList<ObjectTypeDefinition> MyDocsTypes { get; } = [.. BuildMyDocsTypes().Select(t => Recommend(t) with { MyLifeRelevant = false })];
 
     private static readonly Dictionary<string, ObjectTypeDefinition> ByKey = Types.ToDictionary(t => t.Key, StringComparer.Ordinal);
 
@@ -381,6 +417,38 @@ public static class ObjectCatalog
         [
             Long("locationDescription") with { HasHint = true }, Long("address"), Text("locationAccess") with { HasHint = true },
             Ref("locationContact", "contact"),
+        ]),
+    ];
+
+    private static List<ObjectTypeDefinition> BuildMyDocsTypes() =>
+    [
+        // Bereich 15 – Anschaffungen & Rechnungen: ein Eintrag je Gegenstand, das Ablaufdatum ist das Ende der Garantie
+        new("purchase", 15,
+        [
+            Choice("purchaseKind", "purchaseKind", true), Text("makeModel"), Text("serialNumber"), Text("retailer"),
+            Of("purchaseDate", FieldType.Date), Of("purchasePrice", FieldType.Money),
+            Of("statutoryWarrantyUntil", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount", "card"),
+        ]) { HasExpiryLabel = true },
+        new("invoice", 15,
+        [
+            Choice("invoiceKind", "invoiceKind", true), Text("issuer", true), Of("invoiceDate", FieldType.Date), Of("amount", FieldType.Money),
+            Of("laborCost", FieldType.Money) with { VisibleWhen = When("invoiceKind", "craftsman", "householdService"), HasHint = true },
+            Of("paidOn", FieldType.Date), Ref("paymentAccount", "bankAccount", "card"),
+            Of("taxRelevant", FieldType.YesNo), Of("taxYear", FieldType.Number) with { VisibleWhen = When("taxRelevant", "true") },
+        ]),
+
+        // Bereich 16 – Gesundheit: Arzt oder Behandlung je Person (Befunde als Dokumente), dazu einzelne Rechnungen
+        new("healthProvider", 16,
+        [
+            Text("patient"), Choice("medicalSpecialty", "medicalSpecialty"), Ref("doctor", "contact"), Ref("healthInsurance", "insurance"),
+            Long("treatment"),
+        ]),
+        new("medicalBill", 16,
+        [
+            Text("patient"), Ref("doctor", "healthProvider", "contact"), Of("invoiceDate", FieldType.Date), Of("amount", FieldType.Money),
+            Of("paidOn", FieldType.Date), Ref("paymentAccount", "bankAccount", "card"),
+            Ref("submittedTo", "insurance"), Of("submittedOn", FieldType.Date), Of("reimbursedAmount", FieldType.Money), Of("reimbursedOn", FieldType.Date),
+            Of("taxRelevant", FieldType.YesNo), Of("taxYear", FieldType.Number) with { VisibleWhen = When("taxRelevant", "true") },
         ]),
     ];
 }

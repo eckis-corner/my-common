@@ -18,6 +18,8 @@ Gemeinsame Angaben, die nur eine App kennt (myLife: Wunsch, Ablageort des Origin
 3. `dotnet test --solution MyCommon.slnx` prüft, dass alle Texte vorhanden sind
 4. In myLife `python3 tools/resources.py` ausführen, damit die Texte in die Ressourcen der App übernommen werden
 
+Ein Typ, den nur myDocs führt (Zusatztypen wie Anschaffung oder Arztrechnung), kommt nicht in `BuildTypes`, sondern in `BuildMyDocsTypes`, sein Bereich in `MyDocsAreas`. Beide tragen `MyLifeRelevant = false`. `Areas` und `Types` sind genau das, was myLife sieht: Dort ist jeder Bereich auch ein Schlüssel der Verschlüsselung, deshalb darf dort nichts nur für myDocs stehen. Ein gemeinsamer Typ verweist nie auf einen Zusatztyp (das prüft ein Test).
+
 ## Entwickeln
 
 ```bash

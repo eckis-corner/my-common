@@ -5,31 +5,72 @@ namespace MyCommon.Tests;
 
 public sealed class CatalogTests
 {
+    /// <summary>Alle Typen: die gemeinsamen und die Zusatztypen nur für myDocs.</summary>
+    private static IEnumerable<ObjectTypeDefinition> AllTypes => ObjectCatalog.Types.Concat(ObjectCatalog.MyDocsTypes);
+
+    private static IEnumerable<AreaDefinition> AllAreas => ObjectCatalog.Areas.Concat(ObjectCatalog.MyDocsAreas);
+
     [Fact]
     public void TypeKeysAreUnique()
     {
-        var duplicates = ObjectCatalog.Types.GroupBy(t => t.Key).Where(g => g.Count() > 1).Select(g => g.Key);
+        var duplicates = AllTypes.GroupBy(t => t.Key).Where(g => g.Count() > 1).Select(g => g.Key);
         Assert.Empty(duplicates);
+    }
+
+    [Fact]
+    public void AreaNumbersAndKeysAreUnique()
+    {
+        Assert.Equal(AllAreas.Count(), AllAreas.Select(a => a.Number).Distinct().Count());
+        Assert.Equal(AllAreas.Count(), AllAreas.Select(a => a.Key).Distinct().Count());
     }
 
     [Fact]
     public void EveryTypeBelongsToAKnownArea()
     {
         Assert.All(ObjectCatalog.Types, t => Assert.NotNull(ObjectCatalog.FindArea(t.Area)));
+        Assert.All(ObjectCatalog.MyDocsTypes, t => Assert.Contains(ObjectCatalog.MyDocsAreas, a => a.Number == t.Area));
     }
 
     [Fact]
     public void ChoiceFieldsUseKnownOptionSets()
     {
-        var fields = ObjectCatalog.Types.SelectMany(t => t.Fields).Where(f => f.Type == FieldType.Choice);
-        Assert.All(fields, f => Assert.True(f.OptionSet is not null && ObjectCatalog.OptionSets.ContainsKey(f.OptionSet), f.Key));
+        var fields = AllTypes.SelectMany(t => t.Fields).Where(f => f.Type == FieldType.Choice);
+        Assert.All(fields, f => Assert.NotNull(ObjectCatalog.Options(f.OptionSet)));
+        // Die gemeinsamen Typen nutzen nur die gemeinsamen Listen.
+        Assert.All(ObjectCatalog.Types.SelectMany(t => t.Fields).Where(f => f.Type == FieldType.Choice), f => Assert.Contains(f.OptionSet!, ObjectCatalog.OptionSets.Keys));
     }
 
     [Fact]
     public void ReferencesPointToKnownTypes()
     {
-        var targets = ObjectCatalog.Types.SelectMany(t => t.Fields).SelectMany(f => f.ReferenceTypes);
-        Assert.All(targets, key => Assert.NotNull(ObjectCatalog.Find(key)));
+        var keys = AllTypes.Select(t => t.Key).ToHashSet(StringComparer.Ordinal);
+        Assert.All(AllTypes.SelectMany(t => t.Fields).SelectMany(f => f.ReferenceTypes), key => Assert.Contains(key, keys));
+    }
+
+    [Fact]
+    public void MyDocsTypesStayOutOfTheSharedCatalog()
+    {
+        // myLife sieht nur Areas und Types: Dort ist jeder Bereich ein Schlüssel der Verschlüsselung (myDocs: 7, 76).
+        Assert.All(ObjectCatalog.Areas, a => Assert.True(a.MyLifeRelevant, a.Key));
+        Assert.All(ObjectCatalog.Types, t => Assert.True(t.MyLifeRelevant, t.Key));
+        Assert.NotEmpty(ObjectCatalog.MyDocsTypes);
+        Assert.All(ObjectCatalog.MyDocsAreas, a => Assert.False(a.MyLifeRelevant, a.Key));
+        Assert.All(ObjectCatalog.MyDocsTypes, t => Assert.False(t.MyLifeRelevant, t.Key));
+        Assert.All(ObjectCatalog.MyDocsTypes, t => Assert.Null(ObjectCatalog.Find(t.Key)));
+        Assert.All(ObjectCatalog.MyDocsAreas, a => Assert.Null(ObjectCatalog.FindArea(a.Number)));
+        Assert.DoesNotContain(ObjectCatalog.MyDocsOptionSets.Keys, ObjectCatalog.OptionSets.ContainsKey);
+
+        // Ein gemeinsamer Typ verweist nie ausdrücklich auf einen Zusatztyp, sonst käme in myLife ein Verweis ins Leere.
+        var myDocsOnly = ObjectCatalog.MyDocsTypes.Select(t => t.Key).ToHashSet(StringComparer.Ordinal);
+        Assert.DoesNotContain(ObjectCatalog.Types.SelectMany(t => t.Fields).SelectMany(f => f.ReferenceTypes), myDocsOnly.Contains);
+    }
+
+    [Fact]
+    public void MyDocsTypesGetTheirRecommendedFields()
+    {
+        var purchase = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "purchase");
+        Assert.True(purchase.Field("purchaseDate")!.Recommended);
+        Assert.False(purchase.Field("serialNumber")!.Recommended);
     }
 
     [Fact]
@@ -45,13 +86,13 @@ public sealed class CatalogTests
             }
         }
 
-        foreach (var area in ObjectCatalog.Areas)
+        foreach (var area in AllAreas)
         {
             Require($"Area_{area.Number}");
             Require($"AreaText_{area.Number}");
         }
 
-        foreach (var type in ObjectCatalog.Types)
+        foreach (var type in AllTypes)
         {
             Require($"Type_{type.Key}");
             if (type.HasExpiryLabel)
@@ -73,7 +114,7 @@ public sealed class CatalogTests
             }
         }
 
-        foreach (var (set, values) in ObjectCatalog.OptionSets)
+        foreach (var (set, values) in ObjectCatalog.OptionSets.Concat(ObjectCatalog.MyDocsOptionSets))
         {
             foreach (var value in values)
             {
@@ -94,13 +135,13 @@ public sealed class CatalogTests
     public void ThereAreNoTextsWithoutACatalogEntry()
     {
         var used = new HashSet<string>(CatalogTexts.GeneralKeys, StringComparer.Ordinal) { "Expiry_default" };
-        foreach (var area in ObjectCatalog.Areas)
+        foreach (var area in AllAreas)
         {
             used.Add($"Area_{area.Number}");
             used.Add($"AreaText_{area.Number}");
         }
 
-        foreach (var type in ObjectCatalog.Types)
+        foreach (var type in AllTypes)
         {
             used.Add($"Type_{type.Key}");
             used.Add($"Expiry_{type.Key}");
@@ -112,7 +153,7 @@ public sealed class CatalogTests
             }
         }
 
-        foreach (var (set, values) in ObjectCatalog.OptionSets)
+        foreach (var (set, values) in ObjectCatalog.OptionSets.Concat(ObjectCatalog.MyDocsOptionSets))
         {
             foreach (var value in values)
             {
@@ -146,7 +187,7 @@ public sealed class CatalogTests
     public void FieldLabelPrefersTheTypeSpecificText()
     {
         var de = CultureInfo.GetCultureInfo("de");
-        foreach (var type in ObjectCatalog.Types)
+        foreach (var type in AllTypes)
         {
             foreach (var field in type.Fields)
             {

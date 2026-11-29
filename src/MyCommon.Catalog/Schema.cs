@@ -87,6 +87,9 @@ public sealed record AreaDefinition(int Number, string Key)
 
     /// <summary>Einträge, die fast jeder hier haben sollte (M3.3); fehlen sie, schlägt die Seite sie vor.</summary>
     public IReadOnlyList<TypicalEntry> Typical { get; init; } = [];
+
+    /// <summary>Gehört zu myLife; false bei den Bereichen der Zusatztypen, die nur myDocs führt (myDocs: Entscheidungen 7, 76).</summary>
+    public bool MyLifeRelevant { get; init; } = true;
 }
 
 /// <summary>Typischer Eintrag eines Bereichs: ein Objekttyp, auf Wunsch mit einem bestimmten Wert einer Auswahl (etwa Urkunde „Patientenverfügung“).</summary>
@@ -139,6 +142,12 @@ public sealed record ObjectTypeDefinition(string Key, int Area, IReadOnlyList<Fi
     public PaymentDefinition? Payment { get; init; }
 
     public int SchemaVersion { get; init; } = 1;
+
+    /// <summary>
+    /// Wird nach myLife übertragen; false bei den Zusatztypen, die nur myDocs führt (myDocs: Entscheidungen 7, 57).
+    /// Solche Typen stehen in <see cref="ObjectCatalog.MyDocsTypes"/>, nicht in <see cref="ObjectCatalog.Types"/>.
+    /// </summary>
+    public bool MyLifeRelevant { get; init; } = true;
 
     public FieldDefinition? Field(string key) => Fields.FirstOrDefault(f => f.Key == key);
 }

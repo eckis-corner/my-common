@@ -62,7 +62,7 @@
                 <MudSelect T="string" Value="@(value.Length == 0 ? null : value)" ValueChanged="v => Values.Set(field.Key, v)" Label="@label"
                            Variant="Variant.Outlined" Clearable="!field.Required" Required="field.Required" Error="@Has(field.Key)"
                            ErrorText="@ErrorOf(field.Key)" HelperText="@hint" UserAttributes="@testId">
-                    @foreach (var option in ObjectCatalog.OptionSets[field.OptionSet!])
+                    @foreach (var option in ObjectCatalog.Options(field.OptionSet) ?? [])
                     {
                         <MudSelectItem T="string" Value="@option">@Text.Option(field.OptionSet!, option)</MudSelectItem>
                     }
