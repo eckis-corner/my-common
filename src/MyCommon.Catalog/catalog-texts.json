@@ -219,6 +219,10 @@
     "de": "Keine gültige Adresse (https://…)",
     "en": "Not a valid address (https://…)"
   },
+  "FieldHint_caseNumber": {
+    "de": "Das Zeichen der Gegenseite aus dem Briefkopf. Damit schlägt der Posteingang diese Angelegenheit vor, wenn es in einem Scan steht.",
+    "en": "The other party's reference from the letterhead. If a scan contains it, the inbox suggests this matter."
+  },
   "FieldHint_deathNotificationPeriod": {
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
     "en": "Often 24 to 72 hours for life insurance."
@@ -399,6 +403,10 @@
     "de": "Wer es übernehmen soll",
     "en": "Who should take care of it"
   },
+  "Field_caseNumber": {
+    "de": "Aktenzeichen / Zeichen",
+    "en": "Case or reference number"
+  },
   "Field_ceremony": {
     "de": "Trauerfeier",
     "en": "Funeral service"
@@ -446,6 +454,10 @@
   "Field_cost": {
     "de": "Kosten",
     "en": "Cost"
+  },
+  "Field_counterpart": {
+    "de": "Gegenüber",
+    "en": "Other party"
   },
   "Field_counterparty": {
     "de": "Gläubiger bzw. Schuldner",
@@ -523,6 +535,10 @@
     "de": "Kundennummer beim Registrar",
     "en": "Customer number at registrar"
   },
+  "Field_educationKind": {
+    "de": "Art",
+    "en": "Type"
+  },
   "Field_email": {
     "de": "E-Mail",
     "en": "Email"
@@ -538,6 +554,10 @@
   "Field_employmentKind": {
     "de": "Art",
     "en": "Type"
+  },
+  "Field_endDate": {
+    "de": "Ende",
+    "en": "End date"
   },
   "Field_filedOn": {
     "de": "Abgegeben am",
@@ -606,6 +626,10 @@
   "Field_installment": {
     "de": "Rate",
     "en": "Instalment"
+  },
+  "Field_institution": {
+    "de": "Einrichtung",
+    "en": "Institution"
   },
   "Field_instructions": {
     "de": "Anleitung für die Hinterbliebenen",
@@ -931,6 +955,10 @@
     "de": "Kaufpreis",
     "en": "Purchase price"
   },
+  "Field_qualification": {
+    "de": "Abschluss",
+    "en": "Qualification"
+  },
   "Field_recipients": {
     "de": "Empfänger",
     "en": "Recipients"
@@ -966,6 +994,10 @@
   "Field_reimbursedOn": {
     "de": "Erstattet am",
     "en": "Reimbursed on"
+  },
+  "Field_relatedEntry": {
+    "de": "Bezug",
+    "en": "Related entry"
   },
   "Field_religion": {
     "de": "Konfession",
@@ -1023,6 +1055,10 @@
     "de": "Beginn",
     "en": "Start date"
   },
+  "Field_startedOn": {
+    "de": "Begonnen am",
+    "en": "Started on"
+  },
   "Field_statutoryWarrantyUntil": {
     "de": "Gewährleistung bis",
     "en": "Statutory warranty until"
@@ -1030,6 +1066,10 @@
   "Field_storageLocation": {
     "de": "Aufbewahrungsort",
     "en": "Storage location"
+  },
+  "Field_student": {
+    "de": "Person",
+    "en": "Person"
   },
   "Field_submittedOn": {
     "de": "Eingereicht am",
@@ -1514,6 +1554,26 @@
   "Option_documentKind_will": {
     "de": "Testament",
     "en": "Will"
+  },
+  "Option_educationKind_furtherEducation": {
+    "de": "Weiterbildung / Kurs",
+    "en": "Further education / course"
+  },
+  "Option_educationKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_educationKind_school": {
+    "de": "Schule",
+    "en": "School"
+  },
+  "Option_educationKind_university": {
+    "de": "Studium",
+    "en": "University"
+  },
+  "Option_educationKind_vocational": {
+    "de": "Berufsausbildung",
+    "en": "Vocational training"
   },
   "Option_employmentKind_civilServant": {
     "de": "Beamtet",
@@ -2019,6 +2079,10 @@
     "de": "Vertrag / Abo",
     "en": "Contract / subscription"
   },
+  "Type_correspondence": {
+    "de": "Korrespondenz",
+    "en": "Correspondence"
+  },
   "Type_cryptoWallet": {
     "de": "Krypto-Wallet",
     "en": "Crypto wallet"
@@ -2034,6 +2098,10 @@
   "Type_domain": {
     "de": "Domain",
     "en": "Domain"
+  },
+  "Type_education": {
+    "de": "Schule / Ausbildung",
+    "en": "School / education"
   },
   "Type_employment": {
     "de": "Arbeitgeber / Einkommen",

@@ -84,6 +84,7 @@ public static class ObjectCatalog
             "gp", "dentist", "ophthalmology", "orthopedics", "gynecology", "dermatology", "ent", "pediatrics", "internal",
             "psychotherapy", "physiotherapy", "hospital", "other",
         ],
+        ["educationKind"] = ["school", "university", "vocational", "furtherEducation", "other"],
     };
 
     /// <summary>Werte einer Auswahlliste, gemeinsam oder nur für myDocs; null, wenn es sie nicht gibt.</summary>
@@ -127,6 +128,8 @@ public static class ObjectCatalog
         ["healthProvider"] = ["patient", "doctor"],
         ["medicalBill"] = ["invoiceDate", "amount"],
         ["taxYear"] = ["year", "filingDeadline"],
+        ["correspondence"] = ["counterpart", "startedOn"],
+        ["education"] = ["student", "institution", "startDate"],
     };
 
     /// <summary>Bei diesen Typen gehört das Ablaufdatum zur Vollständigkeit (Ausweise, Karten).</summary>
@@ -458,6 +461,21 @@ public static class ObjectCatalog
             Of("year", FieldType.Number) with { Required = true }, Ref("taxRecord", "taxes"), Ref("taxAdvisor", "contact"),
             Of("filingDeadline", FieldType.Date) with { HasHint = true }, Of("filedOn", FieldType.Date), Of("assessmentDate", FieldType.Date),
             Of("objectionDeadline", FieldType.Date) with { HasHint = true }, Of("taxResult", FieldType.Money) with { HasHint = true },
+        ]),
+
+        // Bereich 6 – Korrespondenz je Angelegenheit, für Schreiben ohne passenden Eintrag; die Briefe hängen als Dokumente daran
+        new("correspondence", 6,
+        [
+            Ref("counterpart", "contact"), Text("caseNumber") with { HasHint = true }, Of("startedOn", FieldType.Date),
+            Ref("relatedEntry", "contract", "insurance", "loan", "bankAccount", "property", "vehicle", "taxes", "employment", "pension",
+                "legalDocument", "purchase", "invoice"),
+        ]),
+
+        // Bereich 0 – Schule und Ausbildung je Person und Station; Zeugnisse und Bescheinigungen hängen als Dokumente daran
+        new("education", 0,
+        [
+            Choice("educationKind", "educationKind", true), Text("student"), Ref("institution", "contact"),
+            Of("startDate", FieldType.Date), Of("endDate", FieldType.Date), Text("qualification"),
         ]),
     ];
 }

@@ -85,6 +85,23 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void CorrespondenceAndEducationSitInSharedAreasForMyDocsOnly()
+    {
+        // myDocs: Entscheidung 236 – Korrespondenz je Angelegenheit bei den Urkunden, Schule / Ausbildung je Person und Station bei „Über mich“.
+        var correspondence = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "correspondence");
+        var education = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "education");
+        Assert.Equal((6, 0), (correspondence.Area, education.Area));
+        Assert.False(correspondence.MyLifeRelevant || education.MyLifeRelevant);
+        Assert.Equal(["contact"], correspondence.Field("counterpart")!.ReferenceTypes);
+        Assert.True(correspondence.Field("counterpart")!.Recommended);
+        // Endet auf „Number“: Der Posteingang von myDocs vergleicht solche Felder mit dem erkannten Text (175).
+        Assert.EndsWith("Number", correspondence.Field("caseNumber")!.Key, StringComparison.Ordinal);
+        Assert.True(education.Field("educationKind")!.Required);
+        Assert.Equal(["school", "university", "vocational", "furtherEducation", "other"], ObjectCatalog.Options("educationKind"));
+        Assert.DoesNotContain("educationKind", ObjectCatalog.OptionSets.Keys);
+    }
+
+    [Fact]
     public void EveryCatalogEntryHasTexts()
     {
         var keys = CatalogTexts.All.Keys.ToHashSet(StringComparer.Ordinal);
