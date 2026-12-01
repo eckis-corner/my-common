@@ -102,6 +102,27 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void TechDevicesAndNetworksHaveTheirOwnArea()
+    {
+        // myDocs: Entscheidung 249 – Bereich 17 „Technik & Netzwerk“, ein Eintrag je Gerät mit Technik und Kauf, einer je Netz.
+        var area = Assert.Single(ObjectCatalog.MyDocsAreas, a => a.Number == 17);
+        Assert.Equal("tech", area.Key);
+        var device = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "techDevice");
+        var network = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "network");
+        Assert.Equal((17, 17), (device.Area, network.Area));
+        Assert.True(device.HasExpiryLabel);
+        Assert.True(device.Field("techDeviceKind")!.Required);
+        Assert.True(device.Field("makeModel")!.Recommended);
+        Assert.Equal(["network"], device.Field("network")!.ReferenceTypes);
+        Assert.Equal(["device"], device.Field("emergencyDevice")!.ReferenceTypes);
+        Assert.Equal(["techDevice"], network.Field("router")!.ReferenceTypes);
+        // Adressen nur bei Geräten im Netz; die Seriennummer zählt für die Vorschläge im Posteingang (175).
+        Assert.Equal(["lan", "wifi"], device.Field("ipAddress")!.VisibleWhen!.Values);
+        Assert.EndsWith("Number", device.Field("serialNumber")!.Key, StringComparison.Ordinal);
+        Assert.DoesNotContain("techDeviceKind", ObjectCatalog.OptionSets.Keys);
+    }
+
+    [Fact]
     public void EveryCatalogEntryHasTexts()
     {
         var keys = CatalogTexts.All.Keys.ToHashSet(StringComparer.Ordinal);

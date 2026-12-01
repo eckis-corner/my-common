@@ -85,6 +85,13 @@ public static class ObjectCatalog
             "psychotherapy", "physiotherapy", "hospital", "other",
         ],
         ["educationKind"] = ["school", "university", "vocational", "furtherEducation", "other"],
+        ["techDeviceKind"] =
+        [
+            "tv", "audio", "smartSpeaker", "streaming", "console", "router", "networkDevice", "server", "pc", "laptop", "tablet",
+            "smartphone", "printer", "smartHome", "camera", "other",
+        ],
+        ["connectionKind"] = ["lan", "wifi", "none"],
+        ["networkKind"] = ["home", "guest", "iot", "vpn", "other"],
     };
 
     /// <summary>Werte einer Auswahlliste, gemeinsam oder nur für myDocs; null, wenn es sie nicht gibt.</summary>
@@ -130,6 +137,8 @@ public static class ObjectCatalog
         ["taxYear"] = ["year", "filingDeadline"],
         ["correspondence"] = ["counterpart", "startedOn"],
         ["education"] = ["student", "institution", "startDate"],
+        ["techDevice"] = ["makeModel", "installedAt"],
+        ["network"] = ["subnet"],
     };
 
     /// <summary>Bei diesen Typen gehört das Ablaufdatum zur Vollständigkeit (Ausweise, Karten).</summary>
@@ -171,6 +180,7 @@ public static class ObjectCatalog
     [
         new(15, "purchases") { MyLifeRelevant = false },
         new(16, "health") { MyLifeRelevant = false },
+        new(17, "tech") { MyLifeRelevant = false },
     ];
 
     /// <summary>Zusatztypen nur für myDocs (myDocs: Entscheidung 7); sie werden nie nach myLife übertragen.</summary>
@@ -476,6 +486,28 @@ public static class ObjectCatalog
         [
             Choice("educationKind", "educationKind", true), Text("student"), Ref("institution", "contact"),
             Of("startDate", FieldType.Date), Of("endDate", FieldType.Date), Text("qualification"),
+        ]),
+
+        // Bereich 17 – Technik & Netzwerk: ein Eintrag je Gerät mit Technik und Kauf (das Ablaufdatum ist das Ende der
+        // Garantie wie bei der Anschaffung), dazu ein Eintrag je Netz; Zugangsdaten nur als Verweis auf den Passwortmanager
+        new("techDevice", 17,
+        [
+            Choice("techDeviceKind", "techDeviceKind", true), Text("makeModel"), Text("serialNumber"), Text("installedAt") with { HasHint = true },
+            Choice("connectionKind", "connectionKind"),
+            Ref("network", "network") with { VisibleWhen = When("connectionKind", "lan", "wifi") },
+            Text("hostname") with { VisibleWhen = When("connectionKind", "lan", "wifi") },
+            Text("ipAddress") with { VisibleWhen = When("connectionKind", "lan", "wifi") },
+            Text("macAddress") with { VisibleWhen = When("connectionKind", "lan", "wifi") },
+            Text("operatingSystem"), Long("installedSoftware") with { HasHint = true }, Text("passwordManagerEntry") with { HasHint = true },
+            Ref("manufacturerAccount", "onlineAccount"), Ref("emergencyDevice", "device") with { HasHint = true },
+            Text("retailer"), Of("purchaseDate", FieldType.Date), Of("purchasePrice", FieldType.Money),
+            Of("statutoryWarrantyUntil", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount", "card"),
+        ]) { HasExpiryLabel = true },
+        new("network", 17,
+        [
+            Choice("networkKind", "networkKind"), Ref("internetContract", "contract"), Ref("router", "techDevice"),
+            Text("wifiName"), Text("passwordManagerEntry") with { HasHint = true }, Text("subnet") with { HasHint = true }, Text("gateway"),
+            Text("dhcpRange"), Text("dnsServer"), Of("vlanId", FieldType.Number), Long("remoteAccess") with { HasHint = true },
         ]),
     ];
 }

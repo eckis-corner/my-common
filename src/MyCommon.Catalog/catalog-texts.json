@@ -35,6 +35,10 @@
     "de": "Ärzte und Behandlungen mit Befunden, dazu Arztrechnungen mit Einreichung und Erstattung.",
     "en": "Doctors and treatments with their reports, plus medical bills with submission and reimbursement."
   },
+  "AreaText_17": {
+    "de": "Fernseher, HiFi, Lautsprecher, Rechner, Server und alles mit Strom und Netz, mit Standort, Adressen, Installationen und Garantie, dazu die Netzwerke.",
+    "en": "TVs, hi-fi, speakers, computers, servers and everything else with a plug or a network, with location, addresses, installations and warranty, plus the networks."
+  },
   "AreaText_2": {
     "de": "Karten ohne vollständige Nummer, ohne PIN und ohne Prüfziffer.",
     "en": "Cards without the full number, PIN or security code."
@@ -102,6 +106,10 @@
   "Area_16": {
     "de": "Gesundheit",
     "en": "Health"
+  },
+  "Area_17": {
+    "de": "Technik & Netzwerk",
+    "en": "Tech & network"
   },
   "Area_2": {
     "de": "Kreditkarten",
@@ -175,6 +183,10 @@
     "de": "Garantie bis",
     "en": "Warranty until"
   },
+  "Expiry_techDevice": {
+    "de": "Garantie bis",
+    "en": "Warranty until"
+  },
   "FieldError_bic": {
     "de": "Keine gültige BIC (8 oder 11 Zeichen)",
     "en": "Not a valid BIC (8 or 11 characters)"
@@ -227,9 +239,21 @@
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
     "en": "Often 24 to 72 hours for life insurance."
   },
+  "FieldHint_emergencyDevice": {
+    "de": "Für Geräte, die die Hinterbliebenen entsperren oder sichern müssen: der Eintrag unter „Digitales“, der nach myLife geht.",
+    "en": "For devices your survivors must unlock or back up: the entry under “Digital” that goes to myLife."
+  },
   "FieldHint_filingDeadline": {
     "de": "Ohne Steuerberater meist der 31. Juli des Folgejahres, mit Steuerberater später.",
     "en": "Usually 31 July of the following year without a tax advisor, later with one."
+  },
+  "FieldHint_installedAt": {
+    "de": "Raum und Platz, etwa „Wohnzimmer, TV-Board“ oder „Keller, Netzwerkschrank“.",
+    "en": "Room and spot, such as “Living room, TV stand” or “Basement, network cabinet”."
+  },
+  "FieldHint_installedSoftware": {
+    "de": "Was auf dem Gerät läuft, eine Zeile je Programm oder Dienst, gern mit Version und Port. Konfigurationen hängen als Dokumente daran.",
+    "en": "What runs on the device, one line per program or service, ideally with version and port. Attach configurations as documents."
   },
   "FieldHint_laborCost": {
     "de": "Arbeits-, Fahrt- und Maschinenkosten ohne Material; nur sie zählen für die Steuerermäßigung nach § 35a EStG.",
@@ -259,9 +283,17 @@
     "de": "Ein Monat nach Bekanntgabe des Bescheids.",
     "en": "One month after the assessment was issued."
   },
+  "FieldHint_passwordManagerEntry": {
+    "de": "Nur der Name des Eintrags im Passwortmanager, nie das Passwort selbst.",
+    "en": "Only the name of the entry in the password manager, never the password itself."
+  },
   "FieldHint_recipients": {
     "de": "Für wen der Brief ist. Wer ihn lesen darf, legst du unter „Vertrauenspersonen“ fest.",
     "en": "Who the letter is for. You decide who may read it under “Trusted persons”."
+  },
+  "FieldHint_remoteAccess": {
+    "de": "VPN, DynDNS, Portfreigaben und Firewall-Regeln. Das Netzwerkdiagramm hängt als Dokument daran.",
+    "en": "VPN, dynamic DNS, port forwarding and firewall rules. Attach the network diagram as a document."
   },
   "FieldHint_seedLocation": {
     "de": "Nur den Ort, nie die Seed-Phrase selbst.",
@@ -270,6 +302,10 @@
   "FieldHint_statutoryWarrantyUntil": {
     "de": "Die gesetzliche Gewährleistung des Händlers, in der Regel 2 Jahre ab Kauf. Die Garantie des Herstellers steht unter „Garantie bis“.",
     "en": "The retailer's statutory warranty, usually 2 years from purchase. The manufacturer's warranty goes under “Warranty until”."
+  },
+  "FieldHint_subnet": {
+    "de": "Etwa 192.168.178.0/24.",
+    "en": "Such as 192.168.178.0/24."
   },
   "FieldHint_taxResult": {
     "de": "Erstattung positiv, Nachzahlung negativ.",
@@ -427,6 +463,10 @@
     "de": "Firma",
     "en": "Company"
   },
+  "Field_connectionKind": {
+    "de": "Netzwerkanschluss",
+    "en": "Network connection"
+  },
   "Field_contactRole": {
     "de": "Rolle",
     "en": "Role"
@@ -515,9 +555,17 @@
     "de": "Bezeichnung",
     "en": "Name"
   },
+  "Field_dhcpRange": {
+    "de": "DHCP-Bereich",
+    "en": "DHCP range"
+  },
   "Field_disabilityPension": {
     "de": "BU-Rente",
     "en": "Disability pension"
+  },
+  "Field_dnsServer": {
+    "de": "DNS-Server",
+    "en": "DNS server"
   },
   "Field_doctor": {
     "de": "Arzt / Praxis",
@@ -546,6 +594,10 @@
   "Field_emergencyContacts": {
     "de": "Notfallkontakte beim Anbieter",
     "en": "Emergency contacts with provider"
+  },
+  "Field_emergencyDevice": {
+    "de": "Gerät für den Notfall (myLife)",
+    "en": "Device for emergencies (myLife)"
   },
   "Field_employer": {
     "de": "Arbeitgeber",
@@ -591,6 +643,10 @@
     "de": "Werkstatt",
     "en": "Garage"
   },
+  "Field_gateway": {
+    "de": "Gateway",
+    "en": "Gateway"
+  },
   "Field_healthInsurance": {
     "de": "Krankenversicherung",
     "en": "Health insurance"
@@ -607,6 +663,10 @@
     "de": "Inhaber",
     "en": "Holder"
   },
+  "Field_hostname": {
+    "de": "Gerätename im Netz (Hostname)",
+    "en": "Host name"
+  },
   "Field_iban": {
     "de": "IBAN",
     "en": "IBAN"
@@ -622,6 +682,14 @@
   "Field_includedInsurances": {
     "de": "Enthaltene Versicherungen",
     "en": "Included insurance"
+  },
+  "Field_installedAt": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "Field_installedSoftware": {
+    "de": "Installationen & Dienste",
+    "en": "Installed software & services"
   },
   "Field_installment": {
     "de": "Rate",
@@ -655,6 +723,10 @@
     "de": "Zinssatz",
     "en": "Interest rate"
   },
+  "Field_internetContract": {
+    "de": "Internetanschluss",
+    "en": "Internet contract"
+  },
   "Field_invitees": {
     "de": "Wer eingeladen werden soll",
     "en": "Who should be invited"
@@ -670,6 +742,10 @@
   "Field_invoice_issuer": {
     "de": "Aussteller",
     "en": "Issued by"
+  },
+  "Field_ipAddress": {
+    "de": "IP-Adresse",
+    "en": "IP address"
   },
   "Field_issueDate": {
     "de": "Datum",
@@ -755,6 +831,10 @@
     "de": "Beschreibung",
     "en": "Description"
   },
+  "Field_macAddress": {
+    "de": "MAC-Adresse",
+    "en": "MAC address"
+  },
   "Field_mainDueDate": {
     "de": "Hauptfälligkeit",
     "en": "Main renewal date"
@@ -762,6 +842,10 @@
   "Field_makeModel": {
     "de": "Marke / Modell",
     "en": "Make / model"
+  },
+  "Field_manufacturerAccount": {
+    "de": "Herstellerkonto / App",
+    "en": "Manufacturer account / app"
   },
   "Field_maritalStatus": {
     "de": "Familienstand",
@@ -786,6 +870,14 @@
   "Field_nationality": {
     "de": "Staatsangehörigkeit",
     "en": "Nationality"
+  },
+  "Field_network": {
+    "de": "Netzwerk",
+    "en": "Network"
+  },
+  "Field_networkKind": {
+    "de": "Art",
+    "en": "Type"
   },
   "Field_noClaimsClass": {
     "de": "SF-Klasse",
@@ -818,6 +910,10 @@
   "Field_onlineBanking": {
     "de": "Online-Banking vorhanden",
     "en": "Online banking set up"
+  },
+  "Field_operatingSystem": {
+    "de": "Betriebssystem / Firmware",
+    "en": "Operating system / firmware"
   },
   "Field_organDecision": {
     "de": "Entscheidung",
@@ -1003,6 +1099,10 @@
     "de": "Konfession",
     "en": "Religion"
   },
+  "Field_remoteAccess": {
+    "de": "Fernzugriff & Portfreigaben",
+    "en": "Remote access & port forwarding"
+  },
   "Field_rentIncome": {
     "de": "Miete",
     "en": "Rent"
@@ -1018,6 +1118,10 @@
   "Field_retailer": {
     "de": "Händler",
     "en": "Retailer"
+  },
+  "Field_router": {
+    "de": "Router",
+    "en": "Router"
   },
   "Field_salaryAccount": {
     "de": "Gehalts- oder Rentenkonto",
@@ -1079,6 +1183,10 @@
     "de": "Eingereicht bei",
     "en": "Submitted to"
   },
+  "Field_subnet": {
+    "de": "IP-Bereich",
+    "en": "IP range"
+  },
   "Field_sumInsured": {
     "de": "Versicherungssumme",
     "en": "Sum insured"
@@ -1122,6 +1230,10 @@
   "Field_taxYear": {
     "de": "Steuerjahr",
     "en": "Tax year"
+  },
+  "Field_techDeviceKind": {
+    "de": "Art",
+    "en": "Type"
   },
   "Field_tenant": {
     "de": "Mieter",
@@ -1175,9 +1287,17 @@
     "de": "Fahrzeug-Identifizierungsnummer",
     "en": "Vehicle identification number"
   },
+  "Field_vlanId": {
+    "de": "VLAN-ID",
+    "en": "VLAN ID"
+  },
   "Field_walletKind": {
     "de": "Art",
     "en": "Type"
+  },
+  "Field_wifiName": {
+    "de": "WLAN-Name (SSID)",
+    "en": "Wi-Fi name (SSID)"
   },
   "Field_wishText": {
     "de": "Text",
@@ -1354,6 +1474,18 @@
   "Option_checklistPhase_later": {
     "de": "Später",
     "en": "Later"
+  },
+  "Option_connectionKind_lan": {
+    "de": "LAN (Kabel)",
+    "en": "LAN (cable)"
+  },
+  "Option_connectionKind_none": {
+    "de": "Ohne Netzwerk",
+    "en": "No network"
+  },
+  "Option_connectionKind_wifi": {
+    "de": "WLAN",
+    "en": "Wi-Fi"
   },
   "Option_contactRole_bankAdvisor": {
     "de": "Bankberater",
@@ -1831,6 +1963,26 @@
     "de": "Psychotherapie",
     "en": "Psychotherapy"
   },
+  "Option_networkKind_guest": {
+    "de": "Gastnetz",
+    "en": "Guest network"
+  },
+  "Option_networkKind_home": {
+    "de": "Heimnetz",
+    "en": "Home network"
+  },
+  "Option_networkKind_iot": {
+    "de": "IoT / Smart Home",
+    "en": "IoT / smart home"
+  },
+  "Option_networkKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_networkKind_vpn": {
+    "de": "VPN",
+    "en": "VPN"
+  },
   "Option_onlineAccountKind_cloud": {
     "de": "Cloud-Speicher",
     "en": "Cloud storage"
@@ -1970,6 +2122,70 @@
   "Option_register_testamentRegister": {
     "de": "Zentrales Testamentsregister",
     "en": "Central will register"
+  },
+  "Option_techDeviceKind_audio": {
+    "de": "HiFi / Audio",
+    "en": "Hi-fi / audio"
+  },
+  "Option_techDeviceKind_camera": {
+    "de": "Kamera / Überwachung",
+    "en": "Camera / surveillance"
+  },
+  "Option_techDeviceKind_console": {
+    "de": "Spielkonsole",
+    "en": "Games console"
+  },
+  "Option_techDeviceKind_laptop": {
+    "de": "Laptop",
+    "en": "Laptop"
+  },
+  "Option_techDeviceKind_networkDevice": {
+    "de": "Switch / Access Point / Repeater",
+    "en": "Switch / access point / repeater"
+  },
+  "Option_techDeviceKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_techDeviceKind_pc": {
+    "de": "PC / Mac",
+    "en": "PC / Mac"
+  },
+  "Option_techDeviceKind_printer": {
+    "de": "Drucker / Scanner",
+    "en": "Printer / scanner"
+  },
+  "Option_techDeviceKind_router": {
+    "de": "Router / Modem",
+    "en": "Router / modem"
+  },
+  "Option_techDeviceKind_server": {
+    "de": "Server / NAS",
+    "en": "Server / NAS"
+  },
+  "Option_techDeviceKind_smartHome": {
+    "de": "Smart Home",
+    "en": "Smart home"
+  },
+  "Option_techDeviceKind_smartSpeaker": {
+    "de": "Smart Speaker / Sprachassistent",
+    "en": "Smart speaker / voice assistant"
+  },
+  "Option_techDeviceKind_smartphone": {
+    "de": "Smartphone",
+    "en": "Smartphone"
+  },
+  "Option_techDeviceKind_streaming": {
+    "de": "Streaming / Receiver",
+    "en": "Streaming / receiver"
+  },
+  "Option_techDeviceKind_tablet": {
+    "de": "Tablet",
+    "en": "Tablet"
+  },
+  "Option_techDeviceKind_tv": {
+    "de": "Fernseher / Beamer",
+    "en": "TV / projector"
   },
   "Option_vehicleKind_boat": {
     "de": "Boot",
@@ -2147,6 +2363,10 @@
     "de": "Arztrechnung",
     "en": "Medical bill"
   },
+  "Type_network": {
+    "de": "Netzwerk",
+    "en": "Network"
+  },
   "Type_onlineAccount": {
     "de": "Online-Konto",
     "en": "Online account"
@@ -2202,6 +2422,10 @@
   "Type_taxes": {
     "de": "Steuern",
     "en": "Taxes"
+  },
+  "Type_techDevice": {
+    "de": "Technikgerät",
+    "en": "Tech device"
   },
   "Type_vehicle": {
     "de": "Fahrzeug",
