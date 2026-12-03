@@ -22,7 +22,7 @@ public static class ObjectCatalog
         ["idDocumentKind"] = ["idCard", "passport", "driversLicense", "residencePermit"],
         ["accountKind"] = ["checking", "overnight", "fixedDeposit", "savingsBook", "joint", "business"],
         ["frequency"] = ["monthly", "quarterly", "halfYearly", "yearly", "once"],
-        ["cardKind"] = ["visa", "mastercard", "amex", "girocard", "prepaid", "other"],
+        ["cardKind"] = ["visa", "mastercard", "amex", "girocard", "debit", "prepaid", "other"],
         ["loanDirection"] = ["iOwe", "owedToMe"],
         ["loanKind"] = ["mortgage", "installment", "car", "leasing", "private", "overdraft", "other"],
         ["insuranceKind"] =

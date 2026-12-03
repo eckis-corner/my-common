@@ -1387,6 +1387,10 @@
     "de": "American Express",
     "en": "American Express"
   },
+  "Option_cardKind_debit": {
+    "de": "Debit",
+    "en": "Debit"
+  },
   "Option_cardKind_girocard": {
     "de": "Girocard",
     "en": "Girocard"
