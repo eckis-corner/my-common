@@ -239,6 +239,10 @@
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
     "en": "Often 24 to 72 hours for life insurance."
   },
+  "FieldHint_debitFrom": {
+    "de": "Nur ausfüllen, wenn an einem anderen Tag als dem Beginn abgebucht wird.",
+    "en": "Only if payments are taken on a different day than the start date."
+  },
   "FieldHint_emergencyDevice": {
     "de": "Für Geräte, die die Hinterbliebenen entsperren oder sichern müssen: der Eintrag unter „Digitales“, der nach myLife geht.",
     "en": "For devices your survivors must unlock or back up: the entry under “Digital” that goes to myLife."
@@ -294,6 +298,10 @@
   "FieldHint_remoteAccess": {
     "de": "VPN, DynDNS, Portfreigaben und Firewall-Regeln. Das Netzwerkdiagramm hängt als Dokument daran.",
     "en": "VPN, dynamic DNS, port forwarding and firewall rules. Attach the network diagram as a document."
+  },
+  "FieldHint_renewal": {
+    "de": "Was nach der Mindestlaufzeit gilt. Leer: Der Vertrag verlängert sich im Rhythmus der Zahlung.",
+    "en": "What happens after the minimum term. Empty: the contract renews with its payment frequency."
   },
   "FieldHint_seedLocation": {
     "de": "Nur den Ort, nie die Seed-Phrase selbst.",
@@ -526,6 +534,10 @@
   "Field_debitAccount": {
     "de": "Lastschriftkonto",
     "en": "Direct debit account"
+  },
+  "Field_debitFrom": {
+    "de": "Abbuchung ab",
+    "en": "Debited from"
   },
   "Field_decidedBy": {
     "de": "Entscheidung durch",
@@ -1102,6 +1114,10 @@
   "Field_remoteAccess": {
     "de": "Fernzugriff & Portfreigaben",
     "en": "Remote access & port forwarding"
+  },
+  "Field_renewal": {
+    "de": "Danach",
+    "en": "Afterwards"
   },
   "Field_rentIncome": {
     "de": "Miete",
@@ -1727,6 +1743,10 @@
     "de": "Selbstständig",
     "en": "Self-employed"
   },
+  "Option_frequency_fourWeekly": {
+    "de": "alle 4 Wochen",
+    "en": "every 4 weeks"
+  },
   "Option_frequency_halfYearly": {
     "de": "halbjährlich",
     "en": "half-yearly"
@@ -1742,6 +1762,18 @@
   "Option_frequency_quarterly": {
     "de": "vierteljährlich",
     "en": "quarterly"
+  },
+  "Option_frequency_twoMonthly": {
+    "de": "alle 2 Monate",
+    "en": "every 2 months"
+  },
+  "Option_frequency_twoYearly": {
+    "de": "alle 2 Jahre",
+    "en": "every 2 years"
+  },
+  "Option_frequency_weekly": {
+    "de": "wöchentlich",
+    "en": "weekly"
   },
   "Option_frequency_yearly": {
     "de": "jährlich",
@@ -1987,6 +2019,70 @@
     "de": "VPN",
     "en": "VPN"
   },
+  "Option_noticePeriod_anytime": {
+    "de": "jederzeit",
+    "en": "any time"
+  },
+  "Option_noticePeriod_days1": {
+    "de": "1 Tag",
+    "en": "1 day"
+  },
+  "Option_noticePeriod_days3": {
+    "de": "3 Tage",
+    "en": "3 days"
+  },
+  "Option_noticePeriod_months1": {
+    "de": "1 Monat",
+    "en": "1 month"
+  },
+  "Option_noticePeriod_months12": {
+    "de": "12 Monate",
+    "en": "12 months"
+  },
+  "Option_noticePeriod_months18": {
+    "de": "18 Monate",
+    "en": "18 months"
+  },
+  "Option_noticePeriod_months2": {
+    "de": "2 Monate",
+    "en": "2 months"
+  },
+  "Option_noticePeriod_months24": {
+    "de": "24 Monate",
+    "en": "24 months"
+  },
+  "Option_noticePeriod_months3": {
+    "de": "3 Monate",
+    "en": "3 months"
+  },
+  "Option_noticePeriod_months4": {
+    "de": "4 Monate",
+    "en": "4 months"
+  },
+  "Option_noticePeriod_months6": {
+    "de": "6 Monate",
+    "en": "6 months"
+  },
+  "Option_noticePeriod_months9": {
+    "de": "9 Monate",
+    "en": "9 months"
+  },
+  "Option_noticePeriod_weeks1": {
+    "de": "1 Woche",
+    "en": "1 week"
+  },
+  "Option_noticePeriod_weeks2": {
+    "de": "2 Wochen",
+    "en": "2 weeks"
+  },
+  "Option_noticePeriod_weeks4": {
+    "de": "4 Wochen",
+    "en": "4 weeks"
+  },
+  "Option_noticePeriod_weeks6": {
+    "de": "6 Wochen",
+    "en": "6 weeks"
+  },
   "Option_onlineAccountKind_cloud": {
     "de": "Cloud-Speicher",
     "en": "Cloud storage"
@@ -2126,6 +2222,34 @@
   "Option_register_testamentRegister": {
     "de": "Zentrales Testamentsregister",
     "en": "Central will register"
+  },
+  "Option_renewal_ends": {
+    "de": "endet von selbst",
+    "en": "ends by itself"
+  },
+  "Option_renewal_months1": {
+    "de": "verlängert sich um 1 Monat",
+    "en": "renews for 1 month"
+  },
+  "Option_renewal_months12": {
+    "de": "verlängert sich um 12 Monate",
+    "en": "renews for 12 months"
+  },
+  "Option_renewal_months24": {
+    "de": "verlängert sich um 24 Monate",
+    "en": "renews for 24 months"
+  },
+  "Option_renewal_months3": {
+    "de": "verlängert sich um 3 Monate",
+    "en": "renews for 3 months"
+  },
+  "Option_renewal_months6": {
+    "de": "verlängert sich um 6 Monate",
+    "en": "renews for 6 months"
+  },
+  "Option_renewal_unlimited": {
+    "de": "läuft unbefristet weiter",
+    "en": "continues indefinitely"
   },
   "Option_techDeviceKind_audio": {
     "de": "HiFi / Audio",

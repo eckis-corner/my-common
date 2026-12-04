@@ -21,7 +21,14 @@ public static class ObjectCatalog
         ["maritalStatus"] = ["single", "married", "partnership", "divorced", "widowed"],
         ["idDocumentKind"] = ["idCard", "passport", "driversLicense", "residencePermit"],
         ["accountKind"] = ["checking", "overnight", "fixedDeposit", "savingsBook", "joint", "business"],
-        ["frequency"] = ["monthly", "quarterly", "halfYearly", "yearly", "once"],
+        ["frequency"] = ["weekly", "fourWeekly", "monthly", "twoMonthly", "quarterly", "halfYearly", "yearly", "twoYearly", "once"],
+        // Zeitspannen: gelesen mit Periods.Of
+        ["noticePeriod"] =
+        [
+            "anytime", "days1", "days3", "weeks1", "weeks2", "weeks4", "months1", "weeks6", "months2", "months3", "months4",
+            "months6", "months9", "months12", "months18", "months24",
+        ],
+        ["renewal"] = ["unlimited", "months1", "months3", "months6", "months12", "months24", "ends"],
         ["cardKind"] = ["visa", "mastercard", "amex", "girocard", "debit", "prepaid", "other"],
         ["loanDirection"] = ["iOwe", "owedToMe"],
         ["loanKind"] = ["mortgage", "installment", "car", "leasing", "private", "overdraft", "other"],
@@ -289,7 +296,7 @@ public static class ObjectCatalog
         [
             Choice("insuranceKind", "insuranceKind", true), Text("insurer", true), Text("policyNumber"), Text("policyholder"), Text("insuredPerson"),
             Text("beneficiaries"), Of("sumInsured", FieldType.Money), Of("premium", FieldType.Money), Choice("frequency", "frequency"),
-            Of("startDate", FieldType.Date), Text("mainDueDate"), Text("noticePeriod"), Ref("paymentAccount", "bankAccount"),
+            Of("startDate", FieldType.Date), Text("mainDueDate"), Choice("noticePeriod", "noticePeriod"), Ref("paymentAccount", "bankAccount"),
             Ref("broker", "contact"), Text("deathNotificationPeriod") with { HasHint = true },
             Ref("vehicle", "vehicle") with { VisibleWhen = When("insuranceKind", "car") },
             Text("licensePlate") with { VisibleWhen = When("insuranceKind", "car") },
@@ -308,7 +315,9 @@ public static class ObjectCatalog
         new("contract", 5,
         [
             Choice("contractKind", "contractKind", true), Text("provider", true), Text("customerNumber"), Text("contractNumber"), Text("holder"),
-            Of("cost", FieldType.Money), Choice("frequency", "frequency"), Ref("paymentAccount", "bankAccount"), Text("noticePeriod"),
+            Of("cost", FieldType.Money), Choice("frequency", "frequency"), Of("startDate", FieldType.Date),
+            Of("debitFrom", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount"),
+            Choice("renewal", "renewal") with { HasHint = true }, Choice("noticePeriod", "noticePeriod"),
             Of("specialTerminationOnDeath", FieldType.YesNo),
             Ref("landlord", "contact") with { VisibleWhen = When("contractKind", "rent") },
             Of("deposit", FieldType.Money) with { VisibleWhen = When("contractKind", "rent") },

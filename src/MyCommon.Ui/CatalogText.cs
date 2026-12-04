@@ -37,7 +37,12 @@ public sealed class CatalogText
 
     public string? Hint(FieldDefinition field) => field is { HasHint: true } ? this[$"FieldHint_{field.Key}"] : null;
 
-    public string Option(string set, string value) => this[$"Option_{set}_{value}"];
+    /// <summary>Text eines Auswahlwerts; ein alter Wert, der nicht in der Liste steht, erscheint unverändert.</summary>
+    public string Option(string set, string value)
+    {
+        var key = $"Option_{set}_{value}";
+        return this[key] is var text && text != key ? text : value;
+    }
 
     public string Expiry(ObjectTypeDefinition type) => type is { HasExpiryLabel: true } ? this[$"Expiry_{type.Key}"] : this["Expiry_default"];
 
