@@ -49,6 +49,13 @@ public enum FieldType
     /// den Verweis speichert die App getrennt (in myLife <c>VaultPayload.Locations</c>). Ein Wert ohne Verweis ist Freitext.
     /// </summary>
     Location,
+
+    /// <summary>
+    /// Firma aus den Einträgen der Art <c>company</c> (Bereich 10): wie <see cref="Location"/> ist der Wert der Name, den Verweis
+    /// speichert die App getrennt (in myDocs und myLife unter <c>Locations</c>, Schlüssel ist das Feld). Ein Wert ohne Verweis
+    /// ist Freitext. <see cref="FieldDefinition.Industry"/> nennt die Branche, deren Firmen die Auswahl zuerst zeigt.
+    /// </summary>
+    Company,
 }
 
 /// <summary>Ein Feld nur zeigen, wenn ein Auswahlfeld einen der Werte hat (etwa Kennzeichen nur bei KFZ-Versicherungen).</summary>
@@ -70,6 +77,9 @@ public sealed record FieldDefinition(string Key, FieldType Type)
 
     /// <summary>Erlaubte Objekttypen bei <see cref="FieldType.Reference"/>; leer heißt jeder Typ.</summary>
     public IReadOnlyList<string> ReferenceTypes { get; init; } = [];
+
+    /// <summary>Bei <see cref="FieldType.Company"/>: Wert der Auswahlliste <c>industry</c>, deren Firmen oben stehen und den eine hier angelegte Firma bekommt.</summary>
+    public string? Industry { get; init; }
 
     public FieldCondition? VisibleWhen { get; init; }
 

@@ -9,7 +9,7 @@ Gemeinsame Bausteine von [myLife](https://github.com/eckis-corner/myLife) und [m
 
 Ein myDocs-Objekt vom Typ `insurance` ist ein myLife-Objekt vom Typ `insurance`. Deshalb gilt für Typ-, Feld- und Auswahlschlüssel: **nur ergänzen, nie umbenennen.** Die Werte landen in den gespeicherten Daten beider Apps.
 
-Gemeinsame Angaben, die nur eine App kennt (myLife: Wunsch, Ablageort des Originals, Wiedervorlage …; myDocs: Lebenszyklus, Zuständigkeit …), gehören nicht hierher. Jede App ergänzt sie um `CatalogFields` herum. Ablageort-Felder gestaltet die App über die Vorlage `LocationField`, weil jede App ihre Ablageorte selbst führt.
+Gemeinsame Angaben, die nur eine App kennt (myLife: Wunsch, Ablageort des Originals, Wiedervorlage …; myDocs: Lebenszyklus, Zuständigkeit …), gehören nicht hierher. Jede App ergänzt sie um `CatalogFields` herum. Ablageort- und Firmenfelder (`FieldType.Location`, `FieldType.Company`) gestaltet die App über die Vorlage `LocationField`, weil jede App ihre Ablageorte und Firmen selbst führt; `LocationFieldContext.Field` sagt, welche Art gemeint ist, `FieldDefinition.Industry` die Branche, deren Firmen zuerst stehen.
 
 ## Einen Objekttyp oder ein Feld ergänzen
 

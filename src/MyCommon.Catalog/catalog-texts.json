@@ -235,6 +235,10 @@
     "de": "Das Zeichen der Gegenseite aus dem Briefkopf. Damit schlägt der Posteingang diese Angelegenheit vor, wenn es in einem Scan steht.",
     "en": "The other party's reference from the letterhead. If a scan contains it, the inbox suggests this matter."
   },
+  "FieldHint_claimsPhone": {
+    "de": "Etwa die Schadenhotline der Versicherung oder der Notdienst.",
+    "en": "For example the insurer's claims hotline or an emergency service."
+  },
   "FieldHint_deathNotificationPeriod": {
     "de": "Bei Lebensversicherungen oft 24 bis 72 Stunden.",
     "en": "Often 24 to 72 hours for life insurance."
@@ -244,8 +248,8 @@
     "en": "Only if payments are taken on a different day than the start date."
   },
   "FieldHint_emergencyDevice": {
-    "de": "Für Geräte, die die Hinterbliebenen entsperren oder sichern müssen: der Eintrag unter „Digitales“, der nach myLife geht.",
-    "en": "For devices your survivors must unlock or back up: the entry under “Digital” that goes to myLife."
+    "de": "Für Geräte, die die Hinterbliebenen entsperren oder sichern müssen: der Eintrag unter „Digitaler Nachlass“, der nach myLife geht.",
+    "en": "For devices your survivors must unlock or back up: the entry under “Digital legacy” that goes to myLife."
   },
   "FieldHint_filingDeadline": {
     "de": "Ohne Steuerberater meist der 31. Juli des Folgejahres, mit Steuerberater später.",
@@ -459,6 +463,10 @@
     "de": "Wann",
     "en": "When"
   },
+  "Field_claimsPhone": {
+    "de": "Telefon Schaden / Notfall",
+    "en": "Claims / emergency phone"
+  },
   "Field_coHolder": {
     "de": "Mitinhaber",
     "en": "Joint holder"
@@ -526,6 +534,10 @@
   "Field_customerNumber": {
     "de": "Kundennummer",
     "en": "Customer number"
+  },
+  "Field_customerPortal": {
+    "de": "Kundenportal",
+    "en": "Customer portal"
   },
   "Field_deathNotificationPeriod": {
     "de": "Meldefrist im Todesfall",
@@ -695,6 +707,10 @@
     "de": "Enthaltene Versicherungen",
     "en": "Included insurance"
   },
+  "Field_industry": {
+    "de": "Branche",
+    "en": "Industry"
+  },
   "Field_installedAt": {
     "de": "Standort",
     "en": "Location"
@@ -718,6 +734,10 @@
   "Field_insuranceKind": {
     "de": "Art",
     "en": "Type"
+  },
+  "Field_insurance_broker": {
+    "de": "Versicherungsmakler",
+    "en": "Insurance broker"
   },
   "Field_insuredNumber": {
     "de": "Versichertennummer",
@@ -1311,6 +1331,10 @@
     "de": "Art",
     "en": "Type"
   },
+  "Field_website": {
+    "de": "Website",
+    "en": "Website"
+  },
   "Field_wifiName": {
     "de": "WLAN-Name (SSID)",
     "en": "Wi-Fi name (SSID)"
@@ -1802,6 +1826,38 @@
   "Option_idDocumentKind_residencePermit": {
     "de": "Aufenthaltstitel",
     "en": "Residence permit"
+  },
+  "Option_industry_authority": {
+    "de": "Behörde",
+    "en": "Public authority"
+  },
+  "Option_industry_bank": {
+    "de": "Bank",
+    "en": "Bank"
+  },
+  "Option_industry_insurance": {
+    "de": "Versicherung",
+    "en": "Insurance"
+  },
+  "Option_industry_insuranceBroker": {
+    "de": "Versicherungsmakler",
+    "en": "Insurance broker"
+  },
+  "Option_industry_other": {
+    "de": "Sonstige",
+    "en": "Other"
+  },
+  "Option_industry_retail": {
+    "de": "Handel",
+    "en": "Retail"
+  },
+  "Option_industry_telecom": {
+    "de": "Telekommunikation",
+    "en": "Telecommunications"
+  },
+  "Option_industry_utility": {
+    "de": "Versorger",
+    "en": "Utility"
   },
   "Option_insuranceKind_accident": {
     "de": "Unfallversicherung",
@@ -2414,6 +2470,10 @@
   "Type_card": {
     "de": "Karte",
     "en": "Card"
+  },
+  "Type_company": {
+    "de": "Firma",
+    "en": "Company"
   },
   "Type_contact": {
     "de": "Kontakt",

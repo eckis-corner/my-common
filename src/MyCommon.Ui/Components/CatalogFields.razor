@@ -23,7 +23,10 @@
     /// <summary>Objekte für Verweisfelder: zu den erlaubten Typen (leer heißt jeder Typ), ohne das bearbeitete Objekt.</summary>
     [Parameter] public Func<IReadOnlyList<string>, IEnumerable<ObjectChoice>> Choices { get; set; } = _ => [];
 
-    /// <summary>Eingabe für Ablageort-Felder; ohne Vorlage ein einfaches Textfeld.</summary>
+    /// <summary>
+    /// Eingabe für Felder mit Verweis neben dem Text: Ablageorte und Firmen (<see cref="LocationFieldContext.Field"/> sagt,
+    /// welche Art); ohne Vorlage ein einfaches Textfeld.
+    /// </summary>
     [Parameter] public RenderFragment<LocationFieldContext>? LocationField { get; set; }
 
     private bool Has(string key) => Errors.ContainsKey(key);
@@ -62,7 +65,7 @@
                 <MudSelect T="string" Value="@(value.Length == 0 ? null : value)" ValueChanged="v => Values.Set(field.Key, v)" Label="@label"
                            Variant="Variant.Outlined" Clearable="!field.Required" Required="field.Required" Error="@Has(field.Key)"
                            ErrorText="@ErrorOf(field.Key)" HelperText="@hint" UserAttributes="@testId">
-                    @foreach (var option in ObjectCatalog.Options(field.OptionSet) ?? [])
+                    @foreach (var option in Text.Options(field.OptionSet))
                     {
                         <MudSelectItem T="string" Value="@option">@Text.Option(field.OptionSet!, option)</MudSelectItem>
                     }
@@ -85,7 +88,7 @@
                     }
                 </MudSelect>
                 break;
-            case FieldType.Location when LocationField is not null:
+            case FieldType.Location or FieldType.Company when LocationField is not null:
                 @LocationField(new LocationFieldContext(field, label, field.Required, Has(field.Key), ErrorOf(field.Key), hint))
                 break;
             case FieldType.LongText:

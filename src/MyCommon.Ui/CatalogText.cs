@@ -37,6 +37,22 @@ public sealed class CatalogText
 
     public string? Hint(FieldDefinition field) => field is { HasHint: true } ? this[$"FieldHint_{field.Key}"] : null;
 
+    /// <summary>
+    /// Werte einer Auswahlliste in der Reihenfolge fürs Formular: wie im Katalog oder, wo er es vorsieht
+    /// (<see cref="ObjectCatalog.IsSortedByName"/>), alphabetisch nach dem Text in der aktuellen Sprache mit „Sonstige“ am Ende.
+    /// </summary>
+    public IReadOnlyList<string> Options(string? set)
+    {
+        var options = ObjectCatalog.Options(set) ?? [];
+        if (!ObjectCatalog.IsSortedByName(set))
+        {
+            return options;
+        }
+
+        var comparer = StringComparer.Create(Culture, CompareOptions.IgnoreCase);
+        return [.. options.OrderBy(o => o == "other").ThenBy(o => Option(set!, o), comparer)];
+    }
+
     /// <summary>Text eines Auswahlwerts; ein alter Wert, der nicht in der Liste steht, erscheint unverändert.</summary>
     public string Option(string set, string value)
     {
@@ -93,7 +109,7 @@ public sealed class CatalogText
     /// Zeilen des Datenblatts für die ausgefüllten, sichtbaren Felder des Katalogs in der Reihenfolge des Schemas.
     /// Gemeinsame Angaben der App (Notizen, Wiedervorlage …) hängt die App selbst an.
     /// </summary>
-    /// <remarks><paramref name="locationOf"/> liefert den Verweis eines Ablageort-Felds, falls die App ihn speichert.</remarks>
+    /// <remarks><paramref name="locationOf"/> liefert den Verweis eines Ablageort- oder Firmenfelds, falls die App ihn speichert.</remarks>
     public IReadOnlyList<DatasheetRow> FieldRows(ObjectTypeDefinition type, IFieldValues values, Func<Guid, string?> titleOf, Func<string, Guid?>? locationOf = null)
     {
         ArgumentNullException.ThrowIfNull(type);
@@ -110,7 +126,7 @@ public sealed class CatalogText
             Guid? reference = field.Type switch
             {
                 FieldType.Reference when Guid.TryParse(value, out var id) => id,
-                FieldType.Location => locationOf?.Invoke(field.Key),
+                FieldType.Location or FieldType.Company => locationOf?.Invoke(field.Key),
                 _ => null,
             };
             rows.Add(new DatasheetRow(Field(type, field), Display(field, value, titleOf), reference, field.Type == FieldType.LongText));

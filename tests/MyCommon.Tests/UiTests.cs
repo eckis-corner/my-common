@@ -40,6 +40,25 @@ public sealed class UiTests : BunitContext
         Render<MudPopoverProvider>();
     }
 
+    /// <summary>Die Arten der Versicherung stehen alphabetisch in der Sprache der Oberfläche, „Sonstige“ am Ende; andere Listen bleiben geordnet.</summary>
+    [Theory]
+    [InlineData("de-DE")]
+    [InlineData("en")]
+    public void InsuranceKindsAreSortedByTheirName(string culture)
+    {
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(culture);
+        var text = Services.GetRequiredService<CatalogText>();
+
+        var names = text.Options("insuranceKind").Select(o => text.Option("insuranceKind", o)).ToList();
+
+        Assert.Equal(ObjectCatalog.Options("insuranceKind")!.Count, names.Count);
+        Assert.Equal("other", text.Options("insuranceKind")[^1]);
+        var sorted = names[..^1].Order(StringComparer.Create(CultureInfo.CurrentUICulture, CompareOptions.IgnoreCase)).ToList();
+        Assert.Equal(sorted, names[..^1]);
+        Assert.Equal(ObjectCatalog.Options("frequency"), text.Options("frequency"));
+        Assert.Empty(text.Options("unknown"));
+    }
+
     [Fact]
     public void FormShowsOnlyVisibleFieldsOfTheType()
     {
@@ -84,7 +103,8 @@ public sealed class UiTests : BunitContext
             .Add(c => c.Type, safeDeposit)
             .Add(c => c.Values, new Values())
             .Add(c => c.LocationField, context => $"<span class=\"place\">{context.Field.Key}</span>"));
-        Assert.Equal("keyLocation", form.Find(".place").TextContent);
+        // Ablageort und Firma (die Bank) gestaltet die App; welches Feld, sagt der Kontext.
+        Assert.Equal(["bank", "keyLocation"], form.FindAll(".place").Select(p => p.TextContent));
     }
 
     [Fact]

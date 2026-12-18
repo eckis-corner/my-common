@@ -15,6 +15,9 @@ public static class ObjectCatalog
     /// <summary>Objekttyp eines Ablageorts; jedes Feld vom Typ <see cref="FieldType.Location"/> wählt aus diesen Einträgen.</summary>
     public const string LocationType = "location";
 
+    /// <summary>Objekttyp einer Firma; jedes Feld vom Typ <see cref="FieldType.Company"/> wählt aus diesen Einträgen.</summary>
+    public const string CompanyType = "company";
+
     /// <summary>Auswahllisten: Name → Werte in Anzeigereihenfolge.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<string>> OptionSets { get; } = new Dictionary<string, IReadOnlyList<string>>
     {
@@ -61,6 +64,7 @@ public static class ObjectCatalog
             "taxAdvisor", "notary", "lawyer", "employer", "gp", "specialist", "bankAdvisor", "insuranceBroker", "landlord",
             "propertyManager", "undertaker", "pastor", "friend", "other",
         ],
+        ["industry"] = ["insurance", "bank", "insuranceBroker", "utility", "telecom", "retail", "authority", "other"],
         ["burialKind"] = ["earth", "cremation", "sea", "tree", "anonymous"],
         ["organDecision"] = ["yes", "no", "partial", "delegated"],
         ["employmentKind"] = ["employed", "civilServant", "selfEmployed", "retired"],
@@ -101,6 +105,15 @@ public static class ObjectCatalog
         ["networkKind"] = ["home", "guest", "iot", "vpn", "other"],
     };
 
+    /// <summary>
+    /// Auswahllisten, die das Formular nach ihrem Text in der jeweiligen Sprache sortiert statt in der Reihenfolge oben.
+    /// Lange Listen ohne natürliche Reihenfolge; Rhythmen, Fristen und Ähnliches bleiben geordnet.
+    /// </summary>
+    private static readonly HashSet<string> SortedByName = new(StringComparer.Ordinal) { "insuranceKind" };
+
+    /// <summary>Ob <see cref="Options"/> im Formular alphabetisch erscheinen; „Sonstige“ (<c>other</c>) steht dann am Ende.</summary>
+    public static bool IsSortedByName(string? set) => set is not null && SortedByName.Contains(set);
+
     /// <summary>Werte einer Auswahlliste, gemeinsam oder nur für myDocs; null, wenn es sie nicht gibt.</summary>
     public static IReadOnlyList<string>? Options(string? set) =>
         set is null ? null : OptionSets.TryGetValue(set, out var shared) ? shared : MyDocsOptionSets.GetValueOrDefault(set);
@@ -129,6 +142,7 @@ public static class ObjectCatalog
         ["device"] = ["unlockEntry"],
         ["passwordManager"] = ["pmEmergency", "instructions"],
         ["contact"] = ["phone"],
+        ["company"] = ["phone"],
         ["funeral"] = ["burialKind"],
         ["organDonation"] = ["cardLocation"],
         ["pet"] = ["caretaker"],
@@ -230,6 +244,9 @@ public static class ObjectCatalog
 
     private static FieldDefinition Place(string key) => new(key, FieldType.Location);
 
+    private static FieldDefinition Firm(string key, string? industry = null, bool required = false) =>
+        new(key, FieldType.Company) { Industry = industry, Required = required };
+
     private static FieldCondition When(string field, params string[] values) => new(field, values);
 
     private static List<ObjectTypeDefinition> BuildTypes() =>
@@ -250,24 +267,24 @@ public static class ObjectCatalog
         // Bereich 1 – Bankkonten & Depots
         new("bankAccount", 1,
         [
-            Text("bank", true), Of("iban", FieldType.Iban) with { Recommended = true }, Of("bic", FieldType.Bic),
+            Firm("bank", "bank", true), Of("iban", FieldType.Iban) with { Recommended = true }, Of("bic", FieldType.Bic),
             Choice("accountKind", "accountKind"), Text("holder"), Text("coHolder"), Text("powerOfAttorney"),
             Of("poaBeyondDeath", FieldType.YesNo), Of("onlineBanking", FieldType.YesNo),
         ]) { Wishes = ["close", "takeOver", "keepRunning"] },
         new("depot", 1,
         [
-            Text("broker", true), Text("depotNumber"), Ref("settlementAccount", "bankAccount"), Text("holder"), Text("powerOfAttorney"),
+            Firm("broker", "bank", true), Text("depotNumber"), Ref("settlementAccount", "bankAccount"), Text("holder"), Text("powerOfAttorney"),
             Of("approxValue", FieldType.Money), Of("valueDate", FieldType.Date),
         ]) { Wishes = ["sell", "takeOver", "keepRunning"] },
         new("safeDeposit", 1,
         [
-            Text("bank", true), Text("branch"), Text("boxNumber"), Place("keyLocation"), Text("authorizedPersons"), Long("contents"),
+            Firm("bank", "bank", true), Text("branch"), Text("boxNumber"), Place("keyLocation"), Text("authorizedPersons"), Long("contents"),
         ]) { Wishes = ["close", "takeOver"] },
 
         // Bereich 2 – Kreditkarten
         new("card", 2,
         [
-            Choice("cardKind", "cardKind", true), Text("issuer"), Text("cardholder"), Of("last4", FieldType.Last4) with { HasHint = true },
+            Choice("cardKind", "cardKind", true), Firm("issuer", "bank"), Text("cardholder"), Of("last4", FieldType.Last4) with { HasHint = true },
             Ref("referenceAccount", "bankAccount"), new("blockHotline", FieldType.Phone) { DefaultValue = "116 116" },
             Text("additionalCards"), Of("annualFee", FieldType.Money), Long("includedInsurances"),
         ])
@@ -279,7 +296,7 @@ public static class ObjectCatalog
         // Bereich 3 – Kredite & Darlehen
         new("loan", 3,
         [
-            Choice("loanDirection", "loanDirection", true), Choice("loanKind", "loanKind"), Text("counterparty", true), Text("contractNumber"),
+            Choice("loanDirection", "loanDirection", true), Choice("loanKind", "loanKind"), Firm("counterparty", "bank", true), Text("contractNumber"),
             Text("borrower"), Of("originalAmount", FieldType.Money), Of("outstandingAmount", FieldType.Money), Of("outstandingDate", FieldType.Date),
             Of("installment", FieldType.Money), Choice("frequency", "frequency"), Of("interestRate", FieldType.Percent),
             Of("termUntil", FieldType.Date), Of("creditLifeInsurance", FieldType.YesNo),
@@ -294,10 +311,10 @@ public static class ObjectCatalog
         // Bereich 4 – Versicherungen
         new("insurance", 4,
         [
-            Choice("insuranceKind", "insuranceKind", true), Text("insurer", true), Text("policyNumber"), Text("policyholder"), Text("insuredPerson"),
+            Choice("insuranceKind", "insuranceKind", true), Firm("insurer", "insurance", true), Text("policyNumber"), Text("policyholder"), Text("insuredPerson"),
             Text("beneficiaries"), Of("sumInsured", FieldType.Money), Of("premium", FieldType.Money), Choice("frequency", "frequency"),
             Of("startDate", FieldType.Date), Text("mainDueDate"), Choice("noticePeriod", "noticePeriod"), Ref("paymentAccount", "bankAccount"),
-            Ref("broker", "contact"), Text("deathNotificationPeriod") with { HasHint = true },
+            Ref("broker", "contact", CompanyType), Text("deathNotificationPeriod") with { HasHint = true },
             Ref("vehicle", "vehicle") with { VisibleWhen = When("insuranceKind", "car") },
             Text("licensePlate") with { VisibleWhen = When("insuranceKind", "car") },
             Text("noClaimsClass") with { VisibleWhen = When("insuranceKind", "car") },
@@ -314,7 +331,7 @@ public static class ObjectCatalog
         // Bereich 5 – Verträge & Abos
         new("contract", 5,
         [
-            Choice("contractKind", "contractKind", true), Text("provider", true), Text("customerNumber"), Text("contractNumber"), Text("holder"),
+            Choice("contractKind", "contractKind", true), Firm("provider", required: true), Text("customerNumber"), Text("contractNumber"), Text("holder"),
             Of("cost", FieldType.Money), Choice("frequency", "frequency"), Of("startDate", FieldType.Date),
             Of("debitFrom", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount"),
             Choice("renewal", "renewal") with { HasHint = true }, Choice("noticePeriod", "noticePeriod"),
@@ -386,8 +403,16 @@ public static class ObjectCatalog
         // Bereich 10 – Wichtige Kontakte
         new("contact", 10,
         [
-            Choice("contactRole", "contactRole"), Text("name", true), Text("company"), Of("phone", FieldType.Phone), Of("email", FieldType.Email),
+            Choice("contactRole", "contactRole"), Text("name", true), Firm("company"), Of("phone", FieldType.Phone), Of("email", FieldType.Email),
             Long("address"), Of("notifyOnDeath", FieldType.YesNo),
+        ]),
+
+        // Firma (myDocs: Entscheidung 284): der Titel ist der Name, den Firmenfelder anderer Einträge übernehmen
+        new(CompanyType, 10,
+        [
+            Choice("industry", "industry"), Of("phone", FieldType.Phone), Of("email", FieldType.Email), Of("website", FieldType.Url),
+            Long("address"), Of("claimsPhone", FieldType.Phone) with { HasHint = true }, Of("customerPortal", FieldType.Url),
+            Of("notifyOnDeath", FieldType.YesNo),
         ]),
 
         // Bereich 11 – Persönliche Wünsche
