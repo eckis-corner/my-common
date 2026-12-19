@@ -8,8 +8,8 @@
     "en": "Accounts, securities and safe deposit boxes with powers of attorney."
   },
   "AreaText_10": {
-    "de": "Steuerberatung, Notariat, Ärzte und alle, die benachrichtigt werden sollen.",
-    "en": "Tax advisor, notary, doctors and everyone who should be notified."
+    "de": "Steuerberatung, Notariat, Ärzte, Versicherer, Banken und alle, die benachrichtigt werden sollen.",
+    "en": "Tax advisor, notary, doctors, insurers, banks and everyone who should be notified."
   },
   "AreaText_11": {
     "de": "Bestattung, Organspende, Haustiere und persönliche Briefe.",
@@ -80,8 +80,8 @@
     "en": "Bank accounts & securities"
   },
   "Area_10": {
-    "de": "Wichtige Kontakte",
-    "en": "Important contacts"
+    "de": "Kontakte & Firmen",
+    "en": "Contacts & companies"
   },
   "Area_11": {
     "de": "Persönliche Wünsche",
@@ -1464,8 +1464,8 @@
     "en": "Payment cards"
   },
   "Option_checklistArea_contacts": {
-    "de": "Wichtige Kontakte",
-    "en": "Important contacts"
+    "de": "Kontakte & Firmen",
+    "en": "Contacts & companies"
   },
   "Option_checklistArea_contracts": {
     "de": "Verträge & Abos",

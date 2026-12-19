@@ -400,7 +400,7 @@ public static class ObjectCatalog
             Text("providerWaitingPeriod"), Place("masterPasswordLocation") with { HasHint = true }, Long("instructions"),
         ]),
 
-        // Bereich 10 – Wichtige Kontakte
+        // Bereich 10 – Kontakte & Firmen
         new("contact", 10,
         [
             Choice("contactRole", "contactRole"), Text("name", true), Firm("company"), Of("phone", FieldType.Phone), Of("email", FieldType.Email),
