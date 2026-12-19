@@ -56,6 +56,13 @@ public enum FieldType
     /// ist Freitext. <see cref="FieldDefinition.Industry"/> nennt die Branche, deren Firmen die Auswahl zuerst zeigt.
     /// </summary>
     Company,
+
+    /// <summary>
+    /// Eintrag der Arten aus <see cref="FieldDefinition.ReferenceTypes"/>, etwa eine Person aus den Kontakten: wie
+    /// <see cref="Company"/> steht der Name im Feld und der Verweis getrennt; ein Wert ohne Verweis ist Freitext.
+    /// Anders als <see cref="Reference"/> eignet er sich für Angaben, die es nicht immer als Eintrag gibt.
+    /// </summary>
+    Entry,
 }
 
 /// <summary>Ein Feld nur zeigen, wenn ein Auswahlfeld einen der Werte hat (etwa Kennzeichen nur bei KFZ-Versicherungen).</summary>
@@ -75,8 +82,20 @@ public sealed record FieldDefinition(string Key, FieldType Type)
     /// <summary>Auswahlliste bei <see cref="FieldType.Choice"/>; Texte unter <c>Option_{OptionSet}_{Wert}</c>.</summary>
     public string? OptionSet { get; init; }
 
-    /// <summary>Erlaubte Objekttypen bei <see cref="FieldType.Reference"/>; leer heißt jeder Typ.</summary>
+    /// <summary>Erlaubte Objekttypen bei <see cref="FieldType.Reference"/> (leer heißt jeder Typ) und <see cref="FieldType.Entry"/>.</summary>
     public IReadOnlyList<string> ReferenceTypes { get; init; } = [];
+
+    /// <summary>
+    /// Arten, auf die ein Feld mit Namen und getrenntem Verweis zeigen darf (Ablageort, Firma, Eintrag); leer bei allen
+    /// anderen Feldern, auch bei <see cref="FieldType.Reference"/>.
+    /// </summary>
+    public IReadOnlyList<string> LinkTypes => Type switch
+    {
+        FieldType.Location => [ObjectCatalog.LocationType],
+        FieldType.Company => [ObjectCatalog.CompanyType],
+        FieldType.Entry => ReferenceTypes,
+        _ => [],
+    };
 
     /// <summary>Bei <see cref="FieldType.Company"/>: Wert der Auswahlliste <c>industry</c>, deren Firmen oben stehen und den eine hier angelegte Firma bekommt.</summary>
     public string? Industry { get; init; }

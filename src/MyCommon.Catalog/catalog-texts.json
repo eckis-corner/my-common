@@ -255,13 +255,21 @@
     "de": "Ohne Steuerberater meist der 31. Juli des Folgejahres, mit Steuerberater später.",
     "en": "Usually 31 July of the following year without a tax advisor, later with one."
   },
+  "FieldHint_initialLogin": {
+    "de": "Der Zugang direkt nach der Installation, etwa der Standardbenutzer aus der Anleitung. Kein Passwort, das noch gilt.",
+    "en": "Access right after installation, such as the default user from the manual. No password that is still in use."
+  },
+  "FieldHint_installKind": {
+    "de": "Die Docker-Compose-Datei hängt als Dokument daran.",
+    "en": "Attach the Docker Compose file as a document."
+  },
   "FieldHint_installedAt": {
     "de": "Raum und Platz, etwa „Wohnzimmer, TV-Board“ oder „Keller, Netzwerkschrank“.",
     "en": "Room and spot, such as “Living room, TV stand” or “Basement, network cabinet”."
   },
   "FieldHint_installedSoftware": {
-    "de": "Was auf dem Gerät läuft, eine Zeile je Programm oder Dienst, gern mit Version und Port. Konfigurationen hängen als Dokumente daran.",
-    "en": "What runs on the device, one line per program or service, ideally with version and port. Attach configurations as documents."
+    "de": "Was auf dem Gerät läuft, eine Zeile je Programm, gern mit Version. Dienste, die du selbst bereitstellst, als Eintrag „Service“ anlegen und dort dieses Gerät als Server wählen.",
+    "en": "What runs on the device, one line per program, ideally with version. Create services you provide yourself as a “Service” entry and choose this device as the server there."
   },
   "FieldHint_laborCost": {
     "de": "Arbeits-, Fahrt- und Maschinenkosten ohne Material; nur sie zählen für die Steuerermäßigung nach § 35a EStG.",
@@ -295,6 +303,14 @@
     "de": "Nur der Name des Eintrags im Passwortmanager, nie das Passwort selbst.",
     "en": "Only the name of the entry in the password manager, never the password itself."
   },
+  "FieldHint_ports": {
+    "de": "Etwa 32400; mehrere mit Komma, bei Docker gern „außen:innen“, etwa 8080:80.",
+    "en": "Such as 32400; separate several with commas, for Docker “outside:inside” such as 8080:80."
+  },
+  "FieldHint_purpose": {
+    "de": "Was der Service bietet, etwa „Filme und Musik streamen“.",
+    "en": "What the service offers, such as “streaming films and music”."
+  },
   "FieldHint_recipients": {
     "de": "Für wen der Brief ist. Wer ihn lesen darf, legst du unter „Vertrauenspersonen“ fest.",
     "en": "Who the letter is for. You decide who may read it under “Trusted persons”."
@@ -307,9 +323,17 @@
     "de": "Was nach der Mindestlaufzeit gilt. Leer: Der Vertrag verlängert sich im Rhythmus der Zahlung.",
     "en": "What happens after the minimum term. Empty: the contract renews with its payment frequency."
   },
+  "FieldHint_reverseProxy": {
+    "de": "Der Service, der weiterleitet, etwa dein Eintrag „NGINX Proxy Manager“.",
+    "en": "The service that forwards requests, such as your entry “NGINX Proxy Manager”."
+  },
   "FieldHint_seedLocation": {
     "de": "Nur den Ort, nie die Seed-Phrase selbst.",
     "en": "Only the location, never the seed phrase itself."
+  },
+  "FieldHint_serviceAddress": {
+    "de": "Unter welcher Adresse er erreichbar ist, etwa plex.example.de.",
+    "en": "The address where it can be reached, such as plex.example.com."
   },
   "FieldHint_statutoryWarrantyUntil": {
     "de": "Die gesetzliche Gewährleistung des Händlers, in der Regel 2 Jahre ab Kauf. Die Garantie des Herstellers steht unter „Garantie bis“.",
@@ -326,6 +350,10 @@
   "FieldHint_username": {
     "de": "Kein Passwort eintragen.",
     "en": "Do not enter a password."
+  },
+  "Field_accessKind": {
+    "de": "Erreichbar über",
+    "en": "Reachable via"
   },
   "Field_account": {
     "de": "Konto / E-Mail",
@@ -599,9 +627,17 @@
     "de": "Art",
     "en": "Type"
   },
+  "Field_domain": {
+    "de": "Domain",
+    "en": "Domain"
+  },
   "Field_domainName": {
     "de": "Domain",
     "en": "Domain"
+  },
+  "Field_domain_contractNumber": {
+    "de": "Auftrags-/Vertragsnummer",
+    "en": "Order/contract number"
   },
   "Field_domain_customerNumber": {
     "de": "Kundennummer beim Registrar",
@@ -710,6 +746,14 @@
   "Field_industry": {
     "de": "Branche",
     "en": "Industry"
+  },
+  "Field_initialLogin": {
+    "de": "Initialer Login",
+    "en": "Initial login"
+  },
+  "Field_installKind": {
+    "de": "Installiert mit",
+    "en": "Installed with"
   },
   "Field_installedAt": {
     "de": "Standort",
@@ -979,6 +1023,10 @@
     "de": "Besonderheiten",
     "en": "Special needs"
   },
+  "Field_passwordManager": {
+    "de": "Administrator-Login: Passwortmanager",
+    "en": "Administrator login: password manager"
+  },
   "Field_passwordManagerEntry": {
     "de": "Eintrag im Passwortmanager",
     "en": "Entry in password manager"
@@ -1035,6 +1083,10 @@
     "de": "Versicherungsnehmer",
     "en": "Policyholder"
   },
+  "Field_ports": {
+    "de": "Port",
+    "en": "Port"
+  },
   "Field_powerOfAttorney": {
     "de": "Vollmacht für",
     "en": "Power of attorney for"
@@ -1082,6 +1134,10 @@
   "Field_purchasePrice": {
     "de": "Kaufpreis",
     "en": "Purchase price"
+  },
+  "Field_purpose": {
+    "de": "Zweck",
+    "en": "Purpose"
   },
   "Field_qualification": {
     "de": "Abschluss",
@@ -1155,6 +1211,10 @@
     "de": "Händler",
     "en": "Retailer"
   },
+  "Field_reverseProxy": {
+    "de": "Reverse Proxy",
+    "en": "Reverse proxy"
+  },
   "Field_router": {
     "de": "Router",
     "en": "Router"
@@ -1171,9 +1231,21 @@
     "de": "Seriennummer",
     "en": "Serial number"
   },
+  "Field_server": {
+    "de": "Server",
+    "en": "Server"
+  },
   "Field_service": {
     "de": "Dienst",
     "en": "Service"
+  },
+  "Field_serviceAddress": {
+    "de": "Adresse",
+    "en": "Address"
+  },
+  "Field_service_passwordManagerEntry": {
+    "de": "Administrator-Login: Eintrag im Passwortmanager",
+    "en": "Administrator login: entry in password manager"
   },
   "Field_settlementAccount": {
     "de": "Verrechnungskonto",
@@ -1350,6 +1422,26 @@
   "No": {
     "de": "Nein",
     "en": "No"
+  },
+  "Option_accessKind_lan": {
+    "de": "Nur im Heimnetz",
+    "en": "Home network only"
+  },
+  "Option_accessKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_accessKind_portForwarding": {
+    "de": "Portfreigabe",
+    "en": "Port forwarding"
+  },
+  "Option_accessKind_reverseProxy": {
+    "de": "Reverse Proxy",
+    "en": "Reverse proxy"
+  },
+  "Option_accessKind_vpn": {
+    "de": "Nur über VPN",
+    "en": "VPN only"
   },
   "Option_accountKind_business": {
     "de": "Geschäftskonto",
@@ -1858,6 +1950,30 @@
   "Option_industry_utility": {
     "de": "Versorger",
     "en": "Utility"
+  },
+  "Option_installKind_docker": {
+    "de": "Docker-Container ohne Compose",
+    "en": "Docker container without Compose"
+  },
+  "Option_installKind_dockerCompose": {
+    "de": "Docker Compose",
+    "en": "Docker Compose"
+  },
+  "Option_installKind_native": {
+    "de": "Direkt installiert",
+    "en": "Installed directly"
+  },
+  "Option_installKind_other": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "Option_installKind_package": {
+    "de": "Paket / App-Store des Geräts",
+    "en": "Package / app store of the device"
+  },
+  "Option_installKind_vm": {
+    "de": "Virtuelle Maschine",
+    "en": "Virtual machine"
   },
   "Option_insuranceKind_accident": {
     "de": "Unfallversicherung",
@@ -2598,6 +2714,10 @@
   "Type_safeDeposit": {
     "de": "Schließfach",
     "en": "Safe deposit box"
+  },
+  "Type_service": {
+    "de": "Service",
+    "en": "Service"
   },
   "Type_task": {
     "de": "Aufgabe",

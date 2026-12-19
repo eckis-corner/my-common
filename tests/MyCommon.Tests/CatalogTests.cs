@@ -92,7 +92,7 @@ public sealed class CatalogTests
         var education = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "education");
         Assert.Equal((6, 0), (correspondence.Area, education.Area));
         Assert.False(correspondence.MyLifeRelevant || education.MyLifeRelevant);
-        Assert.Equal(["contact"], correspondence.Field("counterpart")!.ReferenceTypes);
+        Assert.Equal(["contact", "company"], correspondence.Field("counterpart")!.ReferenceTypes);
         Assert.True(correspondence.Field("counterpart")!.Recommended);
         // Endet auf „Number“: Der Posteingang von myDocs vergleicht solche Felder mit dem erkannten Text (175).
         Assert.EndsWith("Number", correspondence.Field("caseNumber")!.Key, StringComparison.Ordinal);
@@ -120,6 +120,49 @@ public sealed class CatalogTests
         Assert.Equal(["lan", "wifi"], device.Field("ipAddress")!.VisibleWhen!.Values);
         Assert.EndsWith("Number", device.Field("serialNumber")!.Key, StringComparison.Ordinal);
         Assert.DoesNotContain("techDeviceKind", ObjectCatalog.OptionSets.Keys);
+    }
+
+    [Fact]
+    public void TheRegistrarOfADomainIsACompany()
+    {
+        // myDocs: Entscheidung 303 – Registrar aus „Kontakte & Firmen“, dazu Kundennummer und Auftrags-/Vertragsnummer.
+        var domain = ObjectCatalog.Find("domain")!;
+        Assert.Equal(["domainName", "registrar", "customerNumber", "contractNumber"], domain.Fields.Select(f => f.Key));
+        var registrar = domain.Field("registrar")!;
+        Assert.Equal((FieldType.Company, null), (registrar.Type, registrar.Industry));
+        Assert.Equal("Auftrags-/Vertragsnummer", CatalogTexts.Field(domain, domain.Field("contractNumber")!, CultureInfo.GetCultureInfo("de")));
+    }
+
+    [Fact]
+    public void AServiceKnowsItsServerDomainAndLogin()
+    {
+        // myDocs: Entscheidung 305 – selbst betriebener Service: verknüpft mit Server, Domain, Reverse Proxy und Passwortmanager.
+        var service = Assert.Single(ObjectCatalog.MyDocsTypes, t => t.Key == "service");
+        Assert.Equal(17, service.Area);
+        Assert.Equal(["techDevice"], service.Field("server")!.ReferenceTypes);
+        Assert.Equal(["domain"], service.Field("domain")!.ReferenceTypes);
+        Assert.Equal(["passwordManager"], service.Field("passwordManager")!.ReferenceTypes);
+        Assert.Equal(["service"], service.Field("reverseProxy")!.ReferenceTypes);
+        Assert.Equal(["reverseProxy"], service.Field("reverseProxy")!.VisibleWhen!.Values);
+        Assert.Equal("dockerCompose", ObjectCatalog.Options("installKind")![0]);
+    }
+
+    [Fact]
+    public void WhatExistsAsAnEntryIsChosenFromTheEntries()
+    {
+        // myDocs: Entscheidung 306 – Firmen, Personen, Ablageorte und Geräte sind Auswahllisten.
+        static FieldDefinition Field(string type, string field) => AllTypes.Single(t => t.Key == type).Field(field)!;
+        Assert.All(new[] { Field("purchase", "retailer"), Field("techDevice", "retailer"), Field("invoice", "issuer"), Field("pension", "provider"), Field("taxes", "taxOffice"),
+            Field("idDocument", "authority"), Field("onlineAccount", "service"), Field("cryptoWallet", "provider") }, f => Assert.Equal(["company"], f.LinkTypes));
+        string[] people = ["holder", "coHolder", "powerOfAttorney", "cardholder", "borrower", "policyholder", "insuredPerson", "keeper", "owner", "decidedBy", "caretaker", "responsible", "patient", "student"];
+        Assert.All(AllTypes.SelectMany(t => t.Fields).Where(f => people.Contains(f.Key)), f => Assert.Equal(["contact"], f.LinkTypes));
+        Assert.Equal(["device"], Field("onlineAccount", "twoFactorDevice").LinkTypes);
+        Assert.Equal(["location", "contact"], Field("vehicle", "spareKey").LinkTypes);
+        // Wer ein Kontakt sein kann, kann auch eine Firma sein (Arbeitgeber, Werkstatt, Praxis …).
+        Assert.All(AllTypes.SelectMany(t => t.Fields).Where(f => f.Type == FieldType.Reference && f.ReferenceTypes.Contains("contact")), f => Assert.Contains("company", f.ReferenceTypes));
+        // Ein Verweisfeld trägt die ID im Wert und braucht keine getrennte Verknüpfung.
+        Assert.Empty(Field("service", "server").LinkTypes);
+        Assert.All(AllTypes.SelectMany(t => t.Fields).Where(f => f.Type == FieldType.Entry), f => Assert.NotEmpty(f.LinkTypes));
     }
 
     [Fact]

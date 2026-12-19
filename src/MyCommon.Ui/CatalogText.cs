@@ -109,7 +109,7 @@ public sealed class CatalogText
     /// Zeilen des Datenblatts für die ausgefüllten, sichtbaren Felder des Katalogs in der Reihenfolge des Schemas.
     /// Gemeinsame Angaben der App (Notizen, Wiedervorlage …) hängt die App selbst an.
     /// </summary>
-    /// <remarks><paramref name="locationOf"/> liefert den Verweis eines Ablageort- oder Firmenfelds, falls die App ihn speichert.</remarks>
+    /// <remarks><paramref name="locationOf"/> liefert den Verweis eines Ablageort-, Firmen- oder Eintragsfelds, falls die App ihn speichert.</remarks>
     public IReadOnlyList<DatasheetRow> FieldRows(ObjectTypeDefinition type, IFieldValues values, Func<Guid, string?> titleOf, Func<string, Guid?>? locationOf = null)
     {
         ArgumentNullException.ThrowIfNull(type);
@@ -126,7 +126,7 @@ public sealed class CatalogText
             Guid? reference = field.Type switch
             {
                 FieldType.Reference when Guid.TryParse(value, out var id) => id,
-                FieldType.Location or FieldType.Company => locationOf?.Invoke(field.Key),
+                _ when field.LinkTypes.Count > 0 => locationOf?.Invoke(field.Key),
                 _ => null,
             };
             rows.Add(new DatasheetRow(Field(type, field), Display(field, value, titleOf), reference, field.Type == FieldType.LongText));

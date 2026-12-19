@@ -18,6 +18,9 @@ public static class ObjectCatalog
     /// <summary>Objekttyp einer Firma; jedes Feld vom Typ <see cref="FieldType.Company"/> wählt aus diesen Einträgen.</summary>
     public const string CompanyType = "company";
 
+    /// <summary>Objekttyp eines Kontakts; Felder für Personen wählen aus diesen Einträgen.</summary>
+    public const string ContactType = "contact";
+
     /// <summary>Auswahllisten: Name → Werte in Anzeigereihenfolge.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<string>> OptionSets { get; } = new Dictionary<string, IReadOnlyList<string>>
     {
@@ -103,6 +106,8 @@ public static class ObjectCatalog
         ],
         ["connectionKind"] = ["lan", "wifi", "none"],
         ["networkKind"] = ["home", "guest", "iot", "vpn", "other"],
+        ["installKind"] = ["dockerCompose", "docker", "package", "vm", "native", "other"],
+        ["accessKind"] = ["reverseProxy", "portForwarding", "vpn", "lan", "other"],
     };
 
     /// <summary>
@@ -160,6 +165,7 @@ public static class ObjectCatalog
         ["education"] = ["student", "institution", "startDate"],
         ["techDevice"] = ["makeModel", "installedAt"],
         ["network"] = ["subnet"],
+        ["service"] = ["server", "ports", "installKind", "accessKind", "passwordManagerEntry"],
     };
 
     /// <summary>Bei diesen Typen gehört das Ablaufdatum zur Vollständigkeit (Ausweise, Karten).</summary>
@@ -247,6 +253,12 @@ public static class ObjectCatalog
     private static FieldDefinition Firm(string key, string? industry = null, bool required = false) =>
         new(key, FieldType.Company) { Industry = industry, Required = required };
 
+    /// <summary>Name aus Einträgen dieser Arten, freier Text bleibt möglich.</summary>
+    private static FieldDefinition Entry(string key, params string[] types) => new(key, FieldType.Entry) { ReferenceTypes = types };
+
+    /// <summary>Eine Person: aus den Kontakten, die App bietet dazu die Personen des Haushalts an.</summary>
+    private static FieldDefinition Person(string key) => Entry(key, ContactType);
+
     private static FieldCondition When(string field, params string[] values) => new(field, values);
 
     private static List<ObjectTypeDefinition> BuildTypes() =>
@@ -261,19 +273,19 @@ public static class ObjectCatalog
         ]),
         new("idDocument", 0,
         [
-            Choice("idDocumentKind", "idDocumentKind", true), Text("number"), Text("authority"),
+            Choice("idDocumentKind", "idDocumentKind", true), Text("number"), Firm("authority", "authority"),
         ]) { HasExpiryLabel = true },
 
         // Bereich 1 – Bankkonten & Depots
         new("bankAccount", 1,
         [
             Firm("bank", "bank", true), Of("iban", FieldType.Iban) with { Recommended = true }, Of("bic", FieldType.Bic),
-            Choice("accountKind", "accountKind"), Text("holder"), Text("coHolder"), Text("powerOfAttorney"),
+            Choice("accountKind", "accountKind"), Person("holder"), Person("coHolder"), Person("powerOfAttorney"),
             Of("poaBeyondDeath", FieldType.YesNo), Of("onlineBanking", FieldType.YesNo),
         ]) { Wishes = ["close", "takeOver", "keepRunning"] },
         new("depot", 1,
         [
-            Firm("broker", "bank", true), Text("depotNumber"), Ref("settlementAccount", "bankAccount"), Text("holder"), Text("powerOfAttorney"),
+            Firm("broker", "bank", true), Text("depotNumber"), Ref("settlementAccount", "bankAccount"), Person("holder"), Person("powerOfAttorney"),
             Of("approxValue", FieldType.Money), Of("valueDate", FieldType.Date),
         ]) { Wishes = ["sell", "takeOver", "keepRunning"] },
         new("safeDeposit", 1,
@@ -284,7 +296,7 @@ public static class ObjectCatalog
         // Bereich 2 – Kreditkarten
         new("card", 2,
         [
-            Choice("cardKind", "cardKind", true), Firm("issuer", "bank"), Text("cardholder"), Of("last4", FieldType.Last4) with { HasHint = true },
+            Choice("cardKind", "cardKind", true), Firm("issuer", "bank"), Person("cardholder"), Of("last4", FieldType.Last4) with { HasHint = true },
             Ref("referenceAccount", "bankAccount"), new("blockHotline", FieldType.Phone) { DefaultValue = "116 116" },
             Text("additionalCards"), Of("annualFee", FieldType.Money), Long("includedInsurances"),
         ])
@@ -297,7 +309,7 @@ public static class ObjectCatalog
         new("loan", 3,
         [
             Choice("loanDirection", "loanDirection", true), Choice("loanKind", "loanKind"), Firm("counterparty", "bank", true), Text("contractNumber"),
-            Text("borrower"), Of("originalAmount", FieldType.Money), Of("outstandingAmount", FieldType.Money), Of("outstandingDate", FieldType.Date),
+            Person("borrower"), Of("originalAmount", FieldType.Money), Of("outstandingAmount", FieldType.Money), Of("outstandingDate", FieldType.Date),
             Of("installment", FieldType.Money), Choice("frequency", "frequency"), Of("interestRate", FieldType.Percent),
             Of("termUntil", FieldType.Date), Of("creditLifeInsurance", FieldType.YesNo),
             Ref("creditLifeInsuranceRef", "insurance") with { VisibleWhen = When("creditLifeInsurance", "true") },
@@ -311,7 +323,7 @@ public static class ObjectCatalog
         // Bereich 4 – Versicherungen
         new("insurance", 4,
         [
-            Choice("insuranceKind", "insuranceKind", true), Firm("insurer", "insurance", true), Text("policyNumber"), Text("policyholder"), Text("insuredPerson"),
+            Choice("insuranceKind", "insuranceKind", true), Firm("insurer", "insurance", true), Text("policyNumber"), Person("policyholder"), Person("insuredPerson"),
             Text("beneficiaries"), Of("sumInsured", FieldType.Money), Of("premium", FieldType.Money), Choice("frequency", "frequency"),
             Of("startDate", FieldType.Date), Text("mainDueDate"), Choice("noticePeriod", "noticePeriod"), Ref("paymentAccount", "bankAccount"),
             Ref("broker", "contact", CompanyType), Text("deathNotificationPeriod") with { HasHint = true },
@@ -331,12 +343,12 @@ public static class ObjectCatalog
         // Bereich 5 – Verträge & Abos
         new("contract", 5,
         [
-            Choice("contractKind", "contractKind", true), Firm("provider", required: true), Text("customerNumber"), Text("contractNumber"), Text("holder"),
+            Choice("contractKind", "contractKind", true), Firm("provider", required: true), Text("customerNumber"), Text("contractNumber"), Person("holder"),
             Of("cost", FieldType.Money), Choice("frequency", "frequency"), Of("startDate", FieldType.Date),
             Of("debitFrom", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount"),
             Choice("renewal", "renewal") with { HasHint = true }, Choice("noticePeriod", "noticePeriod"),
             Of("specialTerminationOnDeath", FieldType.YesNo),
-            Ref("landlord", "contact") with { VisibleWhen = When("contractKind", "rent") },
+            Ref("landlord", ContactType, CompanyType) with { VisibleWhen = When("contractKind", "rent") },
             Of("deposit", FieldType.Money) with { VisibleWhen = When("contractKind", "rent") },
             Ref("depositAccount", "bankAccount") with { VisibleWhen = When("contractKind", "rent") },
         ])
@@ -348,7 +360,7 @@ public static class ObjectCatalog
         // Bereich 6 – Urkunden & Dokumente
         new("legalDocument", 6,
         [
-            Choice("documentKind", "documentKind", true), Text("issuer"), Text("number"), Of("issueDate", FieldType.Date), Text("copiesWith"),
+            Choice("documentKind", "documentKind", true), Entry("issuer", CompanyType, ContactType), Text("number"), Of("issueDate", FieldType.Date), Text("copiesWith"),
             Text("authorizedPersons") with { VisibleWhen = When("documentKind", "healthcareProxy", "generalProxy", "careDirective") },
             Choice("register", "register"),
             Text("registrationNumber") with { VisibleWhen = When("register", "testamentRegister", "provisionRegister") },
@@ -359,14 +371,14 @@ public static class ObjectCatalog
         [
             Choice("propertyKind", "propertyKind", true), Long("address", true), Text("owners"), Text("landRegistry"),
             Of("acquisitionYear", FieldType.Number), Of("approxValue", FieldType.Money), Ref("financing", "loan"), Ref("buildingInsurance", "insurance"),
-            Of("rented", FieldType.YesNo), Text("tenant") with { VisibleWhen = When("rented", "true") },
+            Of("rented", FieldType.YesNo), Entry("tenant", ContactType, CompanyType) with { VisibleWhen = When("rented", "true") },
             Of("rentIncome", FieldType.Money) with { VisibleWhen = When("rented", "true") },
-            Ref("propertyManager", "contact"), Place("keyLocation"),
+            Ref("propertyManager", ContactType, CompanyType), Place("keyLocation"),
         ]) { Wishes = ["sell", "handOver", "keep"] },
         new("vehicle", 7,
         [
-            Choice("vehicleKind", "vehicleKind", true), Text("makeModel", true), Text("licensePlate"), Text("vin"), Text("keeper"), Text("owner"),
-            Place("titleLocation"), Ref("financing", "loan", "contract"), Ref("vehicleInsurance", "insurance"), Text("spareKey"), Ref("garage", "contact"),
+            Choice("vehicleKind", "vehicleKind", true), Text("makeModel", true), Text("licensePlate"), Text("vin"), Person("keeper"), Person("owner"),
+            Place("titleLocation"), Ref("financing", "loan", "contract"), Ref("vehicleInsurance", "insurance"), Entry("spareKey", LocationType, ContactType), Ref("garage", ContactType, CompanyType),
         ]) { Wishes = ["sell", "handOver", "keep"] },
         new("asset", 7,
         [
@@ -377,16 +389,16 @@ public static class ObjectCatalog
         // Bereich 8 – Digitaler Nachlass
         new("onlineAccount", 8,
         [
-            Choice("onlineAccountKind", "onlineAccountKind", true), Text("service", true), Text("username") with { HasHint = true },
-            Text("passwordManagerEntry"), Text("twoFactorDevice"), Of("legacyContactSet", FieldType.YesNo),
+            Choice("onlineAccountKind", "onlineAccountKind", true), Firm("service", required: true), Text("username") with { HasHint = true },
+            Text("passwordManagerEntry"), Entry("twoFactorDevice", "device"), Of("legacyContactSet", FieldType.YesNo),
         ]) { Wishes = ["delete", "memorialize", "handOver"] },
         new("domain", 8,
         [
-            Text("domainName", true), Text("registrar"), Text("customerNumber"),
+            Text("domainName", true), Firm("registrar"), Text("customerNumber"), Text("contractNumber"),
         ]) { Wishes = ["cancel", "handOver", "keepRunning"], HasExpiryLabel = true },
         new("cryptoWallet", 8,
         [
-            Choice("walletKind", "walletKind", true), Text("provider"), Place("seedLocation") with { HasHint = true }, Of("approxValue", FieldType.Money),
+            Choice("walletKind", "walletKind", true), Firm("provider"), Place("seedLocation") with { HasHint = true }, Of("approxValue", FieldType.Money),
         ]) { Wishes = ["handOver", "sell"] },
         new("device", 8,
         [
@@ -423,12 +435,12 @@ public static class ObjectCatalog
         ]),
         new("organDonation", 11,
         [
-            Choice("organDecision", "organDecision", true), Text("decidedBy") with { VisibleWhen = When("organDecision", "delegated") },
+            Choice("organDecision", "organDecision", true), Person("decidedBy") with { VisibleWhen = When("organDecision", "delegated") },
             Place("cardLocation"), Of("registered", FieldType.YesNo),
         ]),
         new("pet", 11,
         [
-            Text("petName", true), Text("species"), Ref("vet", "contact"), Text("caretaker"), Long("particulars"),
+            Text("petName", true), Text("species"), Ref("vet", ContactType, CompanyType), Person("caretaker"), Long("particulars"),
         ]),
         new("letter", 11,
         [
@@ -442,29 +454,29 @@ public static class ObjectCatalog
         // Bereich 12 – Checkliste für die Hinterbliebenen (M3.2): Aufgabe mit Phase und Regel für verknüpfte Einträge
         new("task", ChecklistArea,
         [
-            Choice("checklistPhase", "checklistPhase", true), Long("taskText"), Text("responsible"),
+            Choice("checklistPhase", "checklistPhase", true), Long("taskText"), Person("responsible"),
             Choice("linkedArea", "checklistArea"), Choice("linkedWish", "wish") with { HasHint = true },
         ]),
 
         // Bereich 13 – Einkommen, Rente & Steuern
         new("employment", 13,
         [
-            Ref("employer", "contact"), Text("personnelNumber"), Choice("employmentKind", "employmentKind"), Ref("salaryAccount", "bankAccount"),
+            Ref("employer", ContactType, CompanyType), Text("personnelNumber"), Choice("employmentKind", "employmentKind"), Ref("salaryAccount", "bankAccount"),
         ]),
         new("pension", 13,
         [
-            Choice("pensionKind", "pensionKind", true), Text("provider"), Text("contractNumber"), Of("survivorBenefit", FieldType.YesNo),
+            Choice("pensionKind", "pensionKind", true), Firm("provider"), Text("contractNumber"), Of("survivorBenefit", FieldType.YesNo),
         ]),
         new("taxes", 13,
         [
-            Text("taxOffice", true), Text("taxNumber"), Ref("taxAdvisor", "contact"), Place("recordsLocation"),
+            Firm("taxOffice", "authority", true), Text("taxNumber"), Ref("taxAdvisor", ContactType, CompanyType), Place("recordsLocation"),
         ]),
 
         // Bereich 14 – Ablageorte (Entscheidung 143): der Titel ist der Name, den die Einträge übernehmen
         new(LocationType, LocationArea,
         [
             Long("locationDescription") with { HasHint = true }, Long("address"), Text("locationAccess") with { HasHint = true },
-            Ref("locationContact", "contact"),
+            Ref("locationContact", ContactType, CompanyType),
         ]),
     ];
 
@@ -473,13 +485,13 @@ public static class ObjectCatalog
         // Bereich 15 – Anschaffungen & Rechnungen: ein Eintrag je Gegenstand, das Ablaufdatum ist das Ende der Garantie
         new("purchase", 15,
         [
-            Choice("purchaseKind", "purchaseKind", true), Text("makeModel"), Text("serialNumber"), Text("retailer"),
+            Choice("purchaseKind", "purchaseKind", true), Text("makeModel"), Text("serialNumber"), Firm("retailer", "retail"),
             Of("purchaseDate", FieldType.Date), Of("purchasePrice", FieldType.Money),
             Of("statutoryWarrantyUntil", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount", "card"),
         ]) { HasExpiryLabel = true },
         new("invoice", 15,
         [
-            Choice("invoiceKind", "invoiceKind", true), Text("issuer", true), Of("invoiceDate", FieldType.Date), Of("amount", FieldType.Money),
+            Choice("invoiceKind", "invoiceKind", true), Firm("issuer", required: true), Of("invoiceDate", FieldType.Date), Of("amount", FieldType.Money),
             Of("laborCost", FieldType.Money) with { VisibleWhen = When("invoiceKind", "craftsman", "householdService"), HasHint = true },
             Of("paidOn", FieldType.Date), Ref("paymentAccount", "bankAccount", "card"),
             Of("taxRelevant", FieldType.YesNo), Of("taxYear", FieldType.Number) with { VisibleWhen = When("taxRelevant", "true") },
@@ -488,12 +500,12 @@ public static class ObjectCatalog
         // Bereich 16 – Gesundheit: Arzt oder Behandlung je Person (Befunde als Dokumente), dazu einzelne Rechnungen
         new("healthProvider", 16,
         [
-            Text("patient"), Choice("medicalSpecialty", "medicalSpecialty"), Ref("doctor", "contact"), Ref("healthInsurance", "insurance"),
+            Person("patient"), Choice("medicalSpecialty", "medicalSpecialty"), Ref("doctor", ContactType, CompanyType), Ref("healthInsurance", "insurance"),
             Long("treatment"),
         ]),
         new("medicalBill", 16,
         [
-            Text("patient"), Ref("doctor", "healthProvider", "contact"), Of("invoiceDate", FieldType.Date), Of("amount", FieldType.Money),
+            Person("patient"), Ref("doctor", "healthProvider", ContactType, CompanyType), Of("invoiceDate", FieldType.Date), Of("amount", FieldType.Money),
             Of("paidOn", FieldType.Date), Ref("paymentAccount", "bankAccount", "card"),
             Ref("submittedTo", "insurance"), Of("submittedOn", FieldType.Date), Of("reimbursedAmount", FieldType.Money), Of("reimbursedOn", FieldType.Date),
             Of("taxRelevant", FieldType.YesNo), Of("taxYear", FieldType.Number) with { VisibleWhen = When("taxRelevant", "true") },
@@ -502,7 +514,7 @@ public static class ObjectCatalog
         // Bereich 13 – ein Eintrag je Steuererklärung; die steuerlich relevanten Dokumente des Jahres zeigt myDocs von selbst
         new("taxYear", 13,
         [
-            Of("year", FieldType.Number) with { Required = true }, Ref("taxRecord", "taxes"), Ref("taxAdvisor", "contact"),
+            Of("year", FieldType.Number) with { Required = true }, Ref("taxRecord", "taxes"), Ref("taxAdvisor", ContactType, CompanyType),
             Of("filingDeadline", FieldType.Date) with { HasHint = true }, Of("filedOn", FieldType.Date), Of("assessmentDate", FieldType.Date),
             Of("objectionDeadline", FieldType.Date) with { HasHint = true }, Of("taxResult", FieldType.Money) with { HasHint = true },
         ]),
@@ -510,7 +522,7 @@ public static class ObjectCatalog
         // Bereich 6 – Korrespondenz je Angelegenheit, für Schreiben ohne passenden Eintrag; die Briefe hängen als Dokumente daran
         new("correspondence", 6,
         [
-            Ref("counterpart", "contact"), Text("caseNumber") with { HasHint = true }, Of("startedOn", FieldType.Date),
+            Ref("counterpart", ContactType, CompanyType), Text("caseNumber") with { HasHint = true }, Of("startedOn", FieldType.Date),
             Ref("relatedEntry", "contract", "insurance", "loan", "bankAccount", "property", "vehicle", "taxes", "employment", "pension",
                 "legalDocument", "purchase", "invoice"),
         ]),
@@ -518,7 +530,7 @@ public static class ObjectCatalog
         // Bereich 0 – Schule und Ausbildung je Person und Station; Zeugnisse und Bescheinigungen hängen als Dokumente daran
         new("education", 0,
         [
-            Choice("educationKind", "educationKind", true), Text("student"), Ref("institution", "contact"),
+            Choice("educationKind", "educationKind", true), Person("student"), Ref("institution", ContactType, CompanyType),
             Of("startDate", FieldType.Date), Of("endDate", FieldType.Date), Text("qualification"),
         ]),
 
@@ -534,7 +546,7 @@ public static class ObjectCatalog
             Text("macAddress") with { VisibleWhen = When("connectionKind", "lan", "wifi") },
             Text("operatingSystem"), Long("installedSoftware") with { HasHint = true }, Text("passwordManagerEntry") with { HasHint = true },
             Ref("manufacturerAccount", "onlineAccount"), Ref("emergencyDevice", "device") with { HasHint = true },
-            Text("retailer"), Of("purchaseDate", FieldType.Date), Of("purchasePrice", FieldType.Money),
+            Firm("retailer", "retail"), Of("purchaseDate", FieldType.Date), Of("purchasePrice", FieldType.Money),
             Of("statutoryWarrantyUntil", FieldType.Date) with { HasHint = true }, Ref("paymentAccount", "bankAccount", "card"),
         ]) { HasExpiryLabel = true },
         new("network", 17,
@@ -542,6 +554,17 @@ public static class ObjectCatalog
             Choice("networkKind", "networkKind"), Ref("internetContract", "contract"), Ref("router", "techDevice"),
             Text("wifiName"), Text("passwordManagerEntry") with { HasHint = true }, Text("subnet") with { HasHint = true }, Text("gateway"),
             Text("dhcpRange"), Text("dnsServer"), Of("vlanId", FieldType.Number), Long("remoteAccess") with { HasHint = true },
+        ]),
+
+        // Service, den man selbst betreibt (myDocs: Entscheidung 305): wo er läuft, wie er eingerichtet und erreichbar ist;
+        // Docker-Compose-Datei, Installation und Updates hängen als Dokumente daran
+        new("service", 17,
+        [
+            Text("purpose") with { HasHint = true }, Ref("server", "techDevice"), Text("ports") with { HasHint = true },
+            Choice("installKind", "installKind") with { HasHint = true }, Choice("accessKind", "accessKind"),
+            Ref("reverseProxy", "service") with { VisibleWhen = When("accessKind", "reverseProxy"), HasHint = true },
+            Text("serviceAddress") with { HasHint = true }, Ref("domain", "domain"), Text("initialLogin") with { HasHint = true },
+            Ref("passwordManager", "passwordManager"), Text("passwordManagerEntry") with { HasHint = true },
         ]),
     ];
 }

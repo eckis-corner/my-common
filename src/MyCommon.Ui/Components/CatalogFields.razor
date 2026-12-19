@@ -24,7 +24,7 @@
     [Parameter] public Func<IReadOnlyList<string>, IEnumerable<ObjectChoice>> Choices { get; set; } = _ => [];
 
     /// <summary>
-    /// Eingabe für Felder mit Verweis neben dem Text: Ablageorte und Firmen (<see cref="LocationFieldContext.Field"/> sagt,
+    /// Eingabe für Felder mit Verweis neben dem Text: Ablageorte, Firmen und Einträge (<see cref="LocationFieldContext.Field"/> sagt,
     /// welche Art); ohne Vorlage ein einfaches Textfeld.
     /// </summary>
     [Parameter] public RenderFragment<LocationFieldContext>? LocationField { get; set; }
@@ -88,7 +88,7 @@
                     }
                 </MudSelect>
                 break;
-            case FieldType.Location or FieldType.Company when LocationField is not null:
+            case FieldType.Location or FieldType.Company or FieldType.Entry when LocationField is not null:
                 @LocationField(new LocationFieldContext(field, label, field.Required, Has(field.Key), ErrorOf(field.Key), hint))
                 break;
             case FieldType.LongText:
